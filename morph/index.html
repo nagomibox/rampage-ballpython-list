@@ -72,6 +72,63 @@ details.yr{margin-top:16px;border:2px solid var(--edge);border-radius:6px;backgr
 details.yr summary{cursor:pointer;padding:10px 0;font-weight:700}
 .actions{display:grid;gap:14px;margin-top:30px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* スマホ: 小さい文字を大きく、押しやすく */
+@media (max-width:640px){
+body{font-size:17px}
+.eyebrow{font-size:15px}
+#start h1{font-size:42px}
+.lead{font-size:18px}
+.axes-label{font-size:15px}
+.axes li,.chip{font-size:15px;padding:4px 11px}
+.meta,.cap,.note{font-size:15px}
+.link{font-size:16px;padding:10px 0;min-height:44px}
+#rlabel{font-size:17px}
+#prompt{font-size:24px}
+.card{padding:18px 16px}
+.card .txt{font-size:19px}
+.card .tag{width:34px;height:34px;font-size:20px}
+.ghost{font-size:17px;padding:14px}
+.btn{font-size:19px;padding:16px}
+#result h2{font-size:34px}
+#result h3{font-size:19px}
+.bars li{font-size:16px;grid-template-columns:11.6em minmax(0,1fr);gap:8px}
+.fb{font-size:16px;padding:10px 14px;min-height:44px}
+.ic{padding:14px 16px}
+.ic .nm{font-size:18px}
+.ic .row{font-size:15px}
+.ic .unc{font-size:14.5px}
+.gs .chip{font-size:14px;padding:2px 9px}
+.warn,.warn b{font-size:15px}
+.warnbox{font-size:16px}
+details.yr summary{font-size:17px}
+}
+/* PC: 幅を広げ、文字を少し大きく、並べて見やすく */
+@media (min-width:900px){
+body{font-size:18px;padding-block:40px 64px}
+.wrap{max-width:860px}
+.eyebrow{font-size:16px}
+#start h1{font-size:60px}
+.lead{font-size:20px;max-width:34em}
+.axes-label{font-size:16px}
+.axes li,.chip{font-size:16px}
+.meta,.cap,.note{font-size:15px}
+.btn{font-size:20px;max-width:420px}
+#prompt{font-size:28px;margin-bottom:24px}
+.choices{grid-template-columns:1fr 1fr;gap:24px}
+.card{min-height:150px;padding:22px 20px}
+.card .txt{font-size:20px}
+.ghost{max-width:420px;margin-inline:auto}
+#result h2{font-size:40px}
+#result h3{font-size:20px}
+.bars li{font-size:16px;grid-template-columns:11.6em minmax(0,1fr)}
+.fb{font-size:16px}
+.ilist{grid-template-columns:1fr 1fr;gap:16px}
+.ic .nm{font-size:18px}
+.ic .row{font-size:15px}
+.gs .chip{font-size:13px}
+.warn,.warn b{font-size:14px}
+.warnbox{font-size:16px}
+}
 </style>
 <div class="wrap">
   <section id="start">

@@ -7,15 +7,15 @@
 <style>
 :root{--bg:#f7f7f5;--fg:#222;--mut:#777;--card:#fff;--line:#e3e3df;--acc:#1f6f5c;--sold:#b3261e}
 *{box-sizing:border-box}
-  @media(max-width:600px){.ctl{position:static}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 header{padding:16px 14px 8px}
 h1{font-size:18px;margin:0 0 4px}
 .sub{color:var(--mut);font-size:12px}
 .ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px;grid-template-columns:1fr 1fr}
 .ctl input,.ctl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
-  .ctl input[type=checkbox]{width:auto;padding:0}
-  @media(max-width:600px){.ctl{position:static}}
+.ctl input[type=checkbox]{width:auto;padding:0}
+.ctl input[type=checkbox]{width:auto;padding:0}
+@media(max-width:600px){.ctl{position:static}}
 .ctl .wide{grid-column:1/3}
 .ctl label{font-size:13px;display:flex;align-items:center;gap:4px}
 #cnt{padding:8px 14px;color:var(--mut);font-size:13px}
@@ -30,6 +30,7 @@ h1{font-size:18px;margin:0 0 4px}
 .sex{font-size:15px}
 .note{font-size:12px;color:var(--mut);margin-top:4px}
 .sold .note b,.tag{color:var(--sold)}
+.tag{font-weight:700;font-size:11px;border:1px solid var(--sold);border-radius:4px;padding:0 4px;margin-left:4px}
 a{color:var(--acc)}
 </style>
 </head>
@@ -45,6 +46,7 @@ a{color:var(--acc)}
 <input id="pmax" type="number" min="0" step="1000" placeholder="価格の上限(円)">
 <select id="sort"><option value="booth">ブース順</option><option value="pa">価格が安い順</option><option value="pd">価格が高い順</option></select>
 <label class="wide"><input id="nosold" type="checkbox" checked>売約済み(SOLD)を隠す</label>
+<label class="wide"><input id="nohm" type="checkbox">非持込(問い合わせ時のみ持参)を隠す</label>
 </div>
 <div id="cnt">読み込み中…</div>
 <div id="list"></div>
@@ -72,20 +74,20 @@ fetch("data.csv").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).
   const ix=k=>h.findIndex(x=>x.startsWith(k));
   const c={a:ix("出品者"),b:ix("ブース"),n:ix("出品者の番号"),y:ix("年"),e:ix("モルフ(英"),j:ix("モルフ(日"),s:ix("性別"),p:ix("価格"),m:ix("備考"),u:ix("引用元")};
   const g=(r,k)=>c[k]>=0?(r[c[k]]||"").trim():"";
-  data=rows.slice(1).filter(r=>r.length>3&&g(r,"a")).map((r,i)=>({i,a:g(r,"a"),b:g(r,"b"),n:g(r,"n"),y:g(r,"y"),e:g(r,"e"),j:g(r,"j"),s:g(r,"s"),p:num(g(r,"p")),m:g(r,"m"),u:g(r,"u").split(/\s+/)[0]||"",sold:/^SOLD/i.test(g(r,"m"))}));
+  data=rows.slice(1).filter(r=>r.length>3&&g(r,"a")).map((r,i)=>({i,a:g(r,"a"),b:g(r,"b"),n:g(r,"n"),y:g(r,"y"),e:g(r,"e"),j:g(r,"j"),s:g(r,"s"),p:num(g(r,"p")),m:g(r,"m"),u:g(r,"u").split(/\s+/)[0]||"",sold:/^SOLD/i.test(g(r,"m")),nc:/非持込/.test(g(r,"m"))}));
   const sel=$("seller");
   [...new Set(data.map(d=>d.a))].forEach(a=>{const o=document.createElement("option");o.value=a;o.textContent=a;sel.appendChild(o)});
   render();
 }).catch(e=>{$("cnt").textContent="data.csv を読み込めませんでした("+e.message+")"});
 function render(){
-  const q=$("q").value.trim().toLowerCase(),sl=$("seller").value,sx=$("sex").value,pm=num($("pmax").value),ns=$("nosold").checked,so=$("sort").value;
-  let L=data.filter(d=>(!q||(d.e+" "+d.j+" "+d.a+" "+d.m).toLowerCase().includes(q))&&(!sl||d.a===sl)&&(!sx||d.s.includes(sx))&&(pm==null||(d.p!=null&&d.p<=pm))&&(!ns||!d.sold));
+  const q=$("q").value.trim().toLowerCase(),sl=$("seller").value,sx=$("sex").value,pm=num($("pmax").value),ns=$("nosold").checked,nh=$("nohm").checked,so=$("sort").value;
+  let L=data.filter(d=>(!q||(d.e+" "+d.j+" "+d.a+" "+d.m).toLowerCase().includes(q))&&(!sl||d.a===sl)&&(!sx||d.s.includes(sx))&&(pm==null||(d.p!=null&&d.p<=pm))&&(!ns||!d.sold)&&(!nh||!d.nc));
   if(so=="pa")L.sort((x,y)=>(x.p??1e12)-(y.p??1e12));
   if(so=="pd")L.sort((x,y)=>(y.p??-1)-(x.p??-1));
   $("cnt").textContent=L.length+" 頭 / 全"+data.length+"頭";
-  $("list").innerHTML=L.map(d=>`<div class="card${d.sold?" sold":""}"><div class="top"><span>${esc(d.a)}${d.b?"(ブース"+esc(d.b)+")":""}</span><span>${esc(d.y?d.y.replace(/^'/,"")+"年生":"")}${d.n?" No."+esc(d.n):""}</span></div><div class="en">${esc(d.e)}</div><div class="ja">${esc(d.j)}</div><div class="row"><span class="sex">${esc(d.s)}</span><span class="price">${d.p!=null?"¥"+d.p.toLocaleString():"価格要確認"}</span></div>${d.m?`<div class="note">${d.sold?"<b>":""}${esc(d.m)}${d.sold?"</b>":""}</div>`:""}${d.u?`<div class="note"><a href="${esc(d.u)}" target="_blank" rel="noopener">引用元</a></div>`:""}</div>`).join("");
+  $("list").innerHTML=L.map(d=>`<div class="card${d.sold?" sold":""}"><div class="top"><span>${esc(d.a)}${d.b?"(ブース"+esc(d.b)+")":""}${d.nc?" <b class=\"tag\">非持込</b>":""}</span><span>${esc(d.y?d.y.replace(/^'/,"")+"年生":"")}${d.n?" No."+esc(d.n):""}</span></div><div class="en">${esc(d.e)}</div><div class="ja">${esc(d.j)}</div><div class="row"><span class="sex">${esc(d.s)}</span><span class="price">${d.p!=null?"¥"+d.p.toLocaleString():"価格要確認"}</span></div>${d.m?`<div class="note">${d.sold?"<b>":""}${esc(d.m)}${d.sold?"</b>":""}</div>`:""}${d.u?`<div class="note"><a href="${esc(d.u)}" target="_blank" rel="noopener">引用元</a></div>`:""}</div>`).join("");
 }
-["q","seller","sex","pmax","sort","nosold"].forEach(id=>$(id).addEventListener("input",render));
+["q","seller","sex","pmax","sort","nosold","nohm"].forEach(id=>$(id).addEventListener("input",render));
 </script>
 </body>
 </html>

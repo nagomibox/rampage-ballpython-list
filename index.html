@@ -7,6 +7,7 @@
 <style>
 :root{--bg:#f7f7f5;--fg:#222;--mut:#777;--card:#fff;--line:#e3e3df;--acc:#1f6f5c;--sold:#b3261e}
 *{box-sizing:border-box}
+  @media(max-width:600px){.ctl{position:static}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
 header{padding:16px 14px 8px}
 h1{font-size:18px;margin:0 0 4px}
@@ -14,6 +15,7 @@ h1{font-size:18px;margin:0 0 4px}
 .ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px;grid-template-columns:1fr 1fr}
 .ctl input,.ctl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
   .ctl input[type=checkbox]{width:auto;padding:0}
+  @media(max-width:600px){.ctl{position:static}}
 .ctl .wide{grid-column:1/3}
 .ctl label{font-size:13px;display:flex;align-items:center;gap:4px}
 #cnt{padding:8px 14px;color:var(--mut);font-size:13px}

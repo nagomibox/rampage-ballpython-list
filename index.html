@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAMPAGE 2026 ボールパイソン出品リスト</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#222;--mut:#777;--card:#fff;--line:#e3e3df;--acc:#1f6f5c;--sold:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+header{padding:16px 14px 8px}
+h1{font-size:18px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:12px}
+.ctl{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.ctl input,.ctl select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
+.ctl .wide{grid-column:1/3}
+.ctl label{font-size:13px;display:flex;align-items:center;gap:4px}
+#cnt{padding:8px 14px;color:var(--mut);font-size:13px}
+#list{padding:0 14px 40px;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card.sold{opacity:.55}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut)}
+.en{font-weight:600;margin:4px 0 0}
+.ja{color:var(--mut);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.price{font-size:16px;font-weight:700;color:var(--acc)}
+.sex{font-size:15px}
+.note{font-size:12px;color:var(--mut);margin-top:4px}
+.sold .note b,.tag{color:var(--sold)}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+<h1>RAMPAGE 2026 ボールパイソン出品リスト</h1>
+<div class="sub">12/13(日) 11:00–17:00 / 東京都立産業貿易センター台東館6F。出品者のX投稿・販売サイトからの有志集計です。内容・価格は変わることがあります。最新情報は各出品者の投稿をご確認ください。</div>
+</header>
+<div class="ctl">
+<input id="q" class="wide" type="search" placeholder="モルフ名・出品者で検索(例: クラウン, Lavender)">
+<select id="seller"><option value="">出品者: すべて</option></select>
+<select id="sex"><option value="">性別: すべて</option><option>♂</option><option>♀</option></select>
+<input id="pmax" type="number" min="0" step="1000" placeholder="価格の上限(円)">
+<select id="sort"><option value="booth">ブース順</option><option value="pa">価格が安い順</option><option value="pd">価格が高い順</option></select>
+<label class="wide"><input id="nosold" type="checkbox" checked>売約済み(SOLD)を隠す</label>
+</div>
+<div id="cnt">読み込み中…</div>
+<div id="list"></div>
+<script>
+function parseCSV(t){
+  if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);
+  const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c=='"')q=true;
+    else if(c==','){r.push(f);f=""}
+    else if(c=='\n'){r.push(f);rows.push(r);r=[];f=""}
+    else if(c!='\r')f+=c;
+  }
+  if(f!==""||r.length){r.push(f);rows.push(r)}
+  return rows;
+}
+const $=id=>document.getElementById(id);
+let data=[];
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+function num(s){const n=parseFloat(String(s).replace(/[,¥円\s]/g,""));return isNaN(n)?null:n}
+fetch("data.csv").then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(t=>{
+  const rows=parseCSV(t);const h=rows[0].map(s=>s.trim());
+  const ix=k=>h.findIndex(x=>x.startsWith(k));
+  const c={a:ix("出品者"),b:ix("ブース"),n:ix("出品者の番号"),y:ix("年"),e:ix("モルフ(英"),j:ix("モルフ(日"),s:ix("性別"),p:ix("価格"),m:ix("備考"),u:ix("引用元")};
+  const g=(r,k)=>c[k]>=0?(r[c[k]]||"").trim():"";
+  data=rows.slice(1).filter(r=>r.length>3&&g(r,"a")).map((r,i)=>({i,a:g(r,"a"),b:g(r,"b"),n:g(r,"n"),y:g(r,"y"),e:g(r,"e"),j:g(r,"j"),s:g(r,"s"),p:num(g(r,"p")),m:g(r,"m"),u:g(r,"u").split(/\s+/)[0]||"",sold:/^SOLD/i.test(g(r,"m"))}));
+  const sel=$("seller");
+  [...new Set(data.map(d=>d.a))].forEach(a=>{const o=document.createElement("option");o.value=a;o.textContent=a;sel.appendChild(o)});
+  render();
+}).catch(e=>{$("cnt").textContent="data.csv を読み込めませんでした("+e.message+")"});
+function render(){
+  const q=$("q").value.trim().toLowerCase(),sl=$("seller").value,sx=$("sex").value,pm=num($("pmax").value),ns=$("nosold").checked,so=$("sort").value;
+  let L=data.filter(d=>(!q||(d.e+" "+d.j+" "+d.a+" "+d.m).toLowerCase().includes(q))&&(!sl||d.a===sl)&&(!sx||d.s.includes(sx))&&(pm==null||(d.p!=null&&d.p<=pm))&&(!ns||!d.sold));
+  if(so=="pa")L.sort((x,y)=>(x.p??1e12)-(y.p??1e12));
+  if(so=="pd")L.sort((x,y)=>(y.p??-1)-(x.p??-1));
+  $("cnt").textContent=L.length+" 頭 / 全"+data.length+"頭";
+  $("list").innerHTML=L.map(d=>`<div class="card${d.sold?" sold":""}"><div class="top"><span>${esc(d.a)}${d.b?"(ブース"+esc(d.b)+")":""}</span><span>${esc(d.y?d.y.replace(/^'/,"")+"年生":"")}${d.n?" No."+esc(d.n):""}</span></div><div class="en">${esc(d.e)}</div><div class="ja">${esc(d.j)}</div><div class="row"><span class="sex">${esc(d.s)}</span><span class="price">${d.p!=null?"¥"+d.p.toLocaleString():"価格要確認"}</span></div>${d.m?`<div class="note">${d.sold?"<b>":""}${esc(d.m)}${d.sold?"</b>":""}</div>`:""}${d.u?`<div class="note"><a href="${esc(d.u)}" target="_blank" rel="noopener">引用元</a></div>`:""}</div>`).join("");
+}
+["q","seller","sex","pmax","sort","nosold"].forEach(id=>$(id).addEventListener("input",render));
+</script>
+</body>
+</html>

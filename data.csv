@@ -1,4 +1,4 @@
-出品者,ブース,出品者の番号,年,モルフ(英語),モルフ(日本語),性別,価格(円),備考,引用元
+﻿出品者,ブース,出品者の番号,年,モルフ(英語),モルフ(日本語),性別,価格(円),備考,引用元
 Violet B･P,1,13,,Pastel Banana Enchi YB/Asphalt,パステルバナナエンチ YB/アスファルト,♂,30000,,https://x.com/violetbp1/status/2131654804388958366
 Violet B･P,1,16,,Pastel Banana Enchi YB/Asphalt,パステルバナナエンチ YB/アスファルト,♂,30000,,https://x.com/violetbp1/status/2131654804388958366
 Violet B･P,1,19,,Lavender 66% poss het GS,ラベンダー 66%Ph GS,♂,25000,Ph=ポッシブルヘテロ,https://x.com/violetbp1/status/2131654804388958366
@@ -921,3 +921,57 @@ Empress Zone,47,,,Pastel Mojave GHI poss Trident DG,パステルモハベ GHI po
 Empress Zone,47,,,"Normal thet TSK Axanthic, DG, Puzzle","ノーマル thet TSKアザン, DG, パズル",♂,70000,,https://x.com/EmpressZone_EZ/status/2130134360120791221
 Empress Zone,47,,,"Normal thet TSK Axanthic, DG, Puzzle","ノーマル thet TSKアザン, DG, パズル",♀,70000,,https://x.com/EmpressZone_EZ/status/2130134360120791221
 Empress Zone,47,,,BH Cinnamon het Clown (RTB),BH シナモン het クラウン(RTB),♂,35000,,https://x.com/EmpressZone_EZ/status/2130134360120791221
+TESS ballpython,51,,,cinnamon hypo 66het Ax,シナモン ハイポ 66%het Ax,♂,35000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,cinnamon ax 66het hypo,シナモン Ax 66%het ハイポ,♀,55000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,confusion SN YB clown,コンフュージョン SN YB クラウン,♂,220000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,het sunset,het サンセット,♀,40000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP OD het clown 66het lavender,BP OD het クラウン 66%het ラベンダー,♂,40000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP OD SN het clown 66het lavender,BP OD SN het クラウン 66%het ラベンダー,♀,75000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Lace hypo het pied,レース ハイポ het パイボールド,♂,160000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Hypo het pied,ハイポ het パイボールド,♀,40000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Leo clown het DG,レオ クラウン het DG,♀,50000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Cypress hurricane BH het clown,サイプレス ハリケーン BH het クラウン,♀,110000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BH RG het clown,BH RG het クラウン,♀,50000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,FF HiOD Leo SN cypress 66het clown poss RH,FF HiOD レオ SN サイプレス 66%het クラウン Ph RH,♂,50000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,VPI het clown 50het pied,VPI het クラウン 50%het パイボールド,♀,80000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,VPI het clown 50het pied,VPI het クラウン 50%het パイボールド,♂,40000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BH hurricane het clown,BH ハリケーン het クラウン,♀,80000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,RS enchi vb DG clown,RS エンチ vb DG クラウン,♂,190000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP enchi RS YB DG clown,BP エンチ RS YB DG クラウン,♂,250000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP vb DG clown,BP vb DG クラウン,♀,280000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,fire BP vb DG clown,ファイア BP vb DG クラウン,♀,320000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Chocolate batman RTB,チョコレート バットマン RTB,♂,220000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,enchi RS DG het clown,エンチ RS DG het クラウン,♀,60000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP vpi clown,BP VPI クラウン,♀,240000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP SN hurricane het clown 66het vpi,BP SN ハリケーン het クラウン 66%het VPI,♀,70000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP SN hurricane clown 66het vpi,BP SN ハリケーン クラウン 66%het VPI,♀,150000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,leo clown 66het vpi,レオ クラウン 66%het VPI,♂,25000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,pinstripe confusion enchi clown het vpi,ピンストライプ コンフュージョン エンチ クラウン het VPI,♂,150000,"価格改定(12/12 20時台の返信投稿)。元の価格¥180,000",https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,pinstripe RS confusion clown het vpi,ピンストライプ RS コンフュージョン クラウン het VPI,♀,180000,"価格改定(12/12 20時台の返信投稿)。元の価格¥250,000",https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,super RS clown het DG,スーパー RS クラウン het DG,♂,65000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,confusion clown het vpi,コンフュージョン クラウン het VPI,♀,180000,"価格改定(12/12 20時台の返信投稿)。元の価格¥250,000",https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,bongo confusion het clown,ボンゴ コンフュージョン het クラウン,♂,60000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,spider confusion clown,スパイダー コンフュージョン クラウン,♂,110000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,hypo clown,ハイポ クラウン,♀,150000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,hypo clown,ハイポ クラウン,♀,150000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,pin SN RS clown 50het lavender,ピン SN RS クラウン 50%het ラベンダー,♀,120000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP pin RS OD clown poss mahogany 50het lavender,BP ピン RS OD クラウン Ph マホガニー 50%het ラベンダー,♀,220000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP mahogany pin RS het clown poss OD 50het lavender,BP マホガニー ピン RS het クラウン Ph OD 50%het ラベンダー,♀,80000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,RS SN OD clown 50het lavender (paradox),RS SN OD クラウン 50%het ラベンダー(パラドックス),♂,95000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP YB Dhet mel clown,BP YB Dhet メル クラウン,♂,25000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,ghi clown het hypo,GHI クラウン het ハイポ,♀,140000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,ghi clown het hypo,GHI クラウン het ハイポ,♂,85000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP Dhet hypo clown,BP Dhet ハイポ クラウン,♂,20000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP SN DG poss het hypo,BP SN DG Ph het ハイポ,♂,45000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,GHI hypo het pied,GHI ハイポ het パイボールド,♂,65000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,spotnose grail,スポットノーズ グレイル,♂,180000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,OD lavender het clown,OD ラベンダー het クラウン,♂,65000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Blackpastel VPI het clown,ブラックパステル VPI het クラウン,♀,80000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,enchi pinstripe Dhet DG VPI,エンチ ピンストライプ Dhet DG VPI,♀,55000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,enchi lesser YB hypo clown,エンチ レッサー YB ハイポ クラウン,♀,160000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,OD het sunset,OD het サンセット,♀,80000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Bongo SN YB (RS) clown,ボンゴ SN YB (RS) クラウン,♀,220000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Barnhart BP DG clown,バーンハート BP DG クラウン,♀,280000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,BP Dhet hypo VPI,BP Dhet ハイポ VPI,♀,60000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Enchi lesser kiki,エンチ レッサー キキ,♀,140000,,https://x.com/tess221122/status/2131705825865707975
+TESS ballpython,51,,,Ernesto mahogany Leopard hurricane het clown,Ernesto マホガニー レオパード ハリケーン het クラウン,♀,80000,追加(12/12 20時台の返信投稿),https://x.com/tess221122/status/2131705825865707975

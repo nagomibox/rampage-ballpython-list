@@ -1,0 +1,1179 @@
+<title>ランページ モルフの二択</title>
+<meta name="claude:search" content="RAMPAGE 2026（ボールパイソン即売会）の出品個体から、見た目の好みを二択10問で探すクイズ。結果に近い見た目の出品個体を、出品者・ブース番号・性別つきで一覧表示します。12/12時点のX投稿をまとめた非公式リストが元です。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECEFED;--surface:#FFFFFF;--ink:#17201E;--muted:#5A6965;--line:#D2D9D6;--edge:#17201E;--a:#E5482D;--a-fill:#C23A20;--b:#2754D6;--on-ink:#FFFFFF;--on-tag:#FFFFFF;--warn:#A3261B;--warn-bg:#FBE9E5;
+--font-display:'DotGothic16','Hiragino Kaku Gothic ProN','Yu Gothic',system-ui,sans-serif;--font-body:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN','Yu Gothic',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1514;--surface:#19211F;--ink:#E7EEEB;--muted:#95A5A0;--line:#2B3734;--edge:#8CA19A;--a:#FF7B5C;--a-fill:#FF7B5C;--b:#7B9DFF;--on-ink:#0F1514;--on-tag:#0F1514;--warn:#FF9C8C;--warn-bg:#3A1F1B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1514;--surface:#19211F;--ink:#E7EEEB;--muted:#95A5A0;--line:#2B3734;--edge:#8CA19A;--a:#FF7B5C;--a-fill:#FF7B5C;--b:#7B9DFF;--on-ink:#0F1514;--on-tag:#0F1514;--warn:#FF9C8C;--warn-bg:#3A1F1B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;padding-block:20px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:520px;margin:0 auto}
+h1,h2,h3,h4,p{margin:0}button{font:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.eyebrow{font-family:var(--font-display);color:var(--muted);font-size:14px;letter-spacing:.08em}
+#start h1{font-family:var(--font-display);font-size:44px;line-height:1.15;margin:8px 0 18px;font-weight:400}
+.lead{font-size:17px}
+.axes-label{margin-top:24px;font-size:14px;color:var(--muted)}
+.axes{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 28px;padding:0;list-style:none}
+.axes li,.chip{border:1.5px solid var(--edge);border-radius:4px;padding:3px 10px;font-size:14px;background:var(--surface)}
+.btn{display:block;width:100%;background:var(--ink);color:var(--on-ink);border:2px solid var(--edge);border-radius:6px;padding:14px 16px;font-size:18px;font-weight:700;box-shadow:4px 4px 0 var(--a);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--a)}
+.btn.sub{background:var(--surface);color:var(--ink);box-shadow:4px 4px 0 var(--edge)}
+.meta{margin-top:16px;font-size:13px;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:32px}
+#rlabel{font-family:var(--font-display);font-size:16px;letter-spacing:.08em}
+.link{background:none;border:0;padding:4px 0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
+.link:disabled{opacity:.35;cursor:default;text-decoration:none}
+.bar{display:flex;gap:4px;margin:6px 0 22px}
+.bar span{flex:1;height:8px;background:var(--line);border-radius:2px}
+.bar span.on{background:var(--ink)}.bar span.cur{background:var(--a)}
+#prompt{font-family:var(--font-display);font-weight:400;font-size:22px;line-height:1.4;margin-bottom:18px;outline:none}
+.choices{display:grid;gap:16px}
+.card{display:flex;gap:14px;align-items:flex-start;width:100%;min-height:104px;text-align:left;color:var(--ink);background:var(--surface);border:2px solid var(--edge);border-radius:6px;padding:16px;box-shadow:4px 4px 0 var(--edge);cursor:pointer;transition:transform .12s,box-shadow .12s,opacity .2s}
+.card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+.card .tag{flex:none;width:30px;height:30px;display:grid;place-items:center;font-family:var(--font-display);font-size:18px;color:var(--on-tag);border-radius:4px}
+.card.a .tag{background:var(--a-fill)}.card.b .tag{background:var(--b)}
+.card .txt{font-size:17px;line-height:1.65;font-weight:500;min-width:0}
+.card.picked{background:var(--ink);color:var(--bg);transform:translate(3px,3px);box-shadow:1px 1px 0 var(--edge)}
+.card.dim{opacity:.38}
+.ghost{display:block;width:100%;margin-top:20px;background:transparent;color:var(--muted);border:2px solid var(--line);border-radius:6px;padding:11px;font-size:15px;cursor:pointer}
+#result h2{font-family:var(--font-display);font-weight:400;font-size:32px;line-height:1.25;margin:6px 0 10px}
+#result h3{font-family:var(--font-display);font-weight:400;font-size:17px;letter-spacing:.06em;margin:28px 0 10px}
+.tagline{color:var(--muted)}
+.panel{background:var(--surface);border:2px solid var(--edge);border-radius:6px;padding:14px}
+.cap,.note{font-size:13px;color:var(--muted);margin-top:10px}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bars li{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bars .bn.m{font-weight:700;color:var(--a-fill)}
+.bars .bt{height:10px;background:var(--line);border-radius:2px;overflow:hidden}
+.bars .bt i{display:block;height:100%;background:var(--b)}
+.bars .bn.m+.bt i{background:var(--a)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.fb{background:var(--surface);color:var(--ink);border:1.5px solid var(--edge);border-radius:4px;padding:6px 12px;font-size:14px;cursor:pointer}
+.fb[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.ilist{display:grid;gap:12px;margin-top:10px}
+.ic{background:var(--surface);border:2px solid var(--edge);border-radius:6px;padding:12px 14px;box-shadow:3px 3px 0 var(--edge)}
+.ic .nm{font-weight:700;font-size:16px;overflow-wrap:anywhere}
+.ic .unc{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.ic .row{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-size:14px;color:var(--muted)}
+.ic .pr{color:var(--ink);font-weight:700}
+.ic .gs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gs .chip{font-size:12px;padding:1px 8px}
+.gs .chip.m{background:var(--ink);color:var(--on-ink)}
+.more{margin-top:12px}
+.empty{padding:14px;border:2px dashed var(--edge);border-radius:6px;background:var(--surface)}
+.warn{margin-top:10px;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:8px 10px;font-size:13px}.warn b{display:block;font-size:13px}
+.warnbox{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:10px 12px;font-size:14px;margin-top:14px}.warnbox ul{margin:6px 0 0;padding-left:1.2em}.warnbox li{margin:3px 0}.warnbox summary{cursor:pointer;font-weight:600;margin-top:8px;min-height:32px;display:flex;align-items:center}
+details.yr{margin-top:16px;border:2px solid var(--edge);border-radius:6px;background:var(--surface);padding:4px 14px 12px}
+details.yr summary{cursor:pointer;padding:10px 0;font-weight:700}
+.actions{display:grid;gap:14px;margin-top:30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <section id="start">
+    <p class="eyebrow">RAMPAGE 2026 ボールパイソン</p>
+    <h1>ランページ<br>モルフの二択</h1>
+    <p class="lead">見た目の好みを二択で探して、近い見た目の出品個体を一覧で見られます。名前は出てきません。見た目を表す文のうち、気持ちが近いほうを選んでください。</p>
+    <p class="axes-label">見ていくのは次の10の見た目です</p>
+    <ul class="axes" id="axlist"></ul>
+    <button class="btn" id="go" type="button">はじめる</button>
+    <p class="meta">約1分（10問）。出品リストは、出品者のX投稿をもとにした非公式のまとめ（12/12時点）で、リストを取得できた24店の個体だけが入っています。遊びの診断なので、購入の前には必ず出品者に確認してください。</p>
+  </section>
+  <section id="play" hidden>
+    <div class="top"><span id="rlabel"></span><button class="link" id="undo" type="button">ひとつ戻る</button></div>
+    <div class="bar" id="bar"></div>
+    <h2 id="prompt" tabindex="-1"></h2>
+    <div class="choices">
+      <button class="card a" id="ca" type="button"><span class="tag">A</span><span class="txt"></span></button>
+      <button class="card b" id="cb" type="button"><span class="tag">B</span><span class="txt"></span></button>
+    </div>
+    <button class="ghost" id="neither" type="button">どちらも選べない</button>
+  </section>
+  <section id="result" hidden></section>
+</div>
+<script>
+/* RAMPAGE 2026 ボールパイソン出品リスト(非公式のまとめ・12/12時点)。
+   行の形式: 出品者番号|モルフ名(出品者の表記のまま)|性別|価格(千円)。SOLD表記の個体は除外。 */
+window.RP_SELLERS = [
+  { n: '263Ball', b: '2', x: '263ball' },
+  { n: 'Hebi Wabi Sabi', b: '4', x: 'hebi_wabi_sabi' },
+  { n: 'ジーシーディー ラボ', b: '6', x: 'GCDLab2024' },
+  { n: "R&M Reptile's", b: '9', x: 'reptiles_r78793' },
+  { n: "GEEK'S", b: '11-12', x: 'geeksballpython' },
+  { n: 'Gnarly Confusion Rep Farm', b: '15', x: 'G_C_R_F' },
+  { n: 'ATLANTIS', b: '17', x: 'ko_ATLANTIS_bp' },
+  { n: 'Steelo.bp', b: '22', x: 'kaikai_082' },
+  { n: 'Animal Farm SoRA', b: '24', x: 'AF_SoRA' },
+  { n: 'Earthborn Reptiles', b: '25', x: 'Earthbornrep' },
+  { n: '球蛇屋', b: '26', x: 'tamahebi_bp' },
+  { n: 'ボールの戯言', b: '29', x: 'ballnozaregoto' },
+  { n: 'Basic', b: '30', x: 'Basic_bp' },
+  { n: 'Black Ball', b: '32', x: 'mkaz_otaku' },
+  { n: 'Living Art Project', b: '33', x: 'sigggggh' },
+  { n: 'H2M Reptiles', b: '36-37', x: 'h2mreptiles' },
+  { n: 'T&T REPTILES', b: '39-40', x: 'TT_REPTILES' },
+  { n: 'SAPPHIRE', b: '41', x: 'bp_sapphire' },
+  { n: 'Re', b: '42', x: 'Shinya3969' },
+  { n: '&BP', b: '46', x: 'andbp20241225' },
+  { n: 'Empress Zone', b: '47', x: 'EmpressZone_EZ' },
+  { n: 'Violet B･P', b: '1', x: 'violetbp1' },
+  { n: 'BP.ADDICT', b: '16', x: 'bbsmcb1' },
+  { n: 'SUNRIZE Ball Python', b: '35', x: 'HIROHAR56366122' }
+];
+window.RP_ROWS = `
+21|パステルバナナエンチ YB/アスファルト|♂|30
+21|パステルバナナエンチ YB/アスファルト|♂|30
+21|ラベンダー 66%Ph GS|♂|25
+21|ラベンダー GS|♀|120
+21|GS 66%Ph ラベンダー|♂|30
+21|BP het ラベンダー|♂|30
+21|BP het ラベンダー|♀|30
+21|het ラベンダー|♂|3
+21|BP het ラベンダー|♂|30
+21|het ラベンダー|♂|3
+21|het ラベンダー|♂|3
+21|レオ SN エンチ RS ヘテロクラウン Poss ファイア YB|♂|50
+21|スーパーエンチ RS YB ヘテロクラウン|♂|45
+21|エンチ RS YB ヘテロクラウン Poss レオパード|♀|40
+21|スーパーエンチ RS YB ヘテロクラウン|♂|45
+21|レオ SN ファイアフライエンチ YB ヘテロクラウン|♀|50
+21|エンチ RS ヘテロクラウン|♂|30
+21|エンチ ヘテロクラウン|♂|15
+21|RS ファイアフライ エンチ クリプトン ヘテロクラウン Poss YB|♀|50
+21|GCR アザンパイ|♀|230
+21|SN 50%Ph ラベンダー クラウン Poss マホガニー|♀|35
+21|レオパードクラウン 50%Ph ラベンダー|♂|40
+21|バットマン 50%Ph ラベンダー|♀|70
+21|シトラスパステルレオ 50%Ph GS クラウン|♀|30
+21|スーパーシトラスパステルレオ 50%Ph GS クラウン|♂|50
+21|スーパーシトラスパステル 50%Ph GS クラウン|♂|35
+21|シトラスパステル 50%Ph GS クラウン|♂|30
+21|GHI het ゴースト|♂|30
+21|BH het ゴースト|♂|30
+21|BH GHI モハベゴースト|♀|200
+21|モハベゴースト|♂|35
+21|BH モハベゴースト|♂|100
+21|GHI het ゴースト|♂|30
+21|het クラウン|♂|3
+21|ファイアフライ het クラウン Poss YB|♀|20
+21|パステル het クラウン|♂|10
+21|ファイア het クラウン|♂|10
+21|パステルチョコレート het クラウン|♀|30
+21|het クラウン|♀|3
+21|het クラウン|♂|3
+21|パステル het クラウン|♀|10
+0|マンダリンクラウン het ゴースト|♀|450
+0|マンダリン dhet ゴーストクラウン|♀|220
+0|レオパードクラウン het ゴースト|♀|25
+0|クラウン het ゴースト|♀|19
+0|クラウン het ゴースト|♀|19
+0|クラウン het ゴースト|♀|19
+0|クラウン het ゴースト DG|♀|80
+0|パステルクラウン dhet ゴースト DG|♀|70
+0|ゴースト het クラウン DG|♂|60
+0|???クラウン 50% het アルビノ|♂|30
+0|コンフュージョン dhet ゴーストクラウン|♀|78
+0|コンフュージョン dhet ゴーストクラウン|♀|78
+0|ノーマル dhet ゴーストクラウン|♂|6
+0|ゴースト het クラウン|♀|30
+0|コンフュージョンゴースト het クラウン|♀|190
+1|バンブルビー het パイボール(別名 パステル スパイダー het パイボール)|♀|30
+1|バンブルビー het パイボール(別名 パステル スパイダー het パイボール)|♀|10
+1|パステル ピンストライプ het パイボール|♀|10
+1|レオパード クラウン|♂|30
+1|レオパード クラウン|♀|40
+1|レオパード 66% het クラウン|♀|10
+1|レオパード 66% het クラウン|♀|10
+1|レオパード 66% het クラウン|♀|10
+1|パステル レオパード 50% het クラウン|♂|10
+1|パステル レオパード +α 50% het クラウン|♂|10
+1|パステル レオパード 50% het クラウン|♀|10
+1|レオパード スパイダー 50% het クラウン|♀|10
+1|レオパード het クラウン|♀|10
+1|エンチ スーパー アスファルト|♂|60
+1|OG サイプレス het パイボール|♂|50
+1|スーパー アスファルト het キャンディ/アルビノ|♀|60
+1|OG クラウン het パイボール|♀|130
+2|ブラックパステルバナナOD hetパイボール poss+a?|♂|60
+2|ブラックパステルYB hetパイボール リンガー poss+a?|♀|30
+2|スーパーODブレード 66%hetクラウン|♂|30
+2|スーパーODブレード 66%hetクラウン|♂|30
+2|ODブレードクラウン|♂|35
+2|OD 66%hetクラウン|♀|10
+2|スーパーODブレード 66%hetクラウン|♂|30
+2|ブレード 66%hetクラウン|♀|6
+2|YB 50%het TSKアザン|♀|6
+2|YB 50%het TSKアザン|♀|6
+2|YB 50%het TSKアザン|♂|5
+2|ノーマル 50%het TSKアザン|♀|6
+2|ノーマル 66%hetハイポ|♀|6
+2|バナナキャリコhetパイボール|♂|40
+2|YB possキャリコhetパイボール|♀|20
+2|YBキャリコhetパイボール|♀|35
+2|BHパステルモハベ|♀|30
+2|グラベル|♀|12
+2|スターリング|♀|30
+2|ピュータービー|♀|25
+2|クラウン|♂|20
+2|トーゴFH|♀|18
+2|ノーマル|♀|15
+2|バター|♀|25
+2|バンブルビー|♀|30
+3|パステルレオパードスポットノーズクラウン|♀|85
+3|パステルGHIモハベ|♀|45
+3|サイプレススーパーパステルレオパードモハベ or スペシャルYB or アスファルト|♀|65
+3|ファイアhetゴースト|♀|15
+3|スパイダーモハベ|♀|20
+3|クラウンhetパイボール|♀|30
+3|hetパイボール|♀|7
+3|DG het 66%クラウン 50%ゴースト|♀|40
+3|スーパーパステルGHI DG het 66%クラウン 50%ゴースト|♀|80
+3|パステルクラウンDG|♀|300
+3|バナナ hetパイボール|♀|30
+3|GHI|♀|15
+3|GHIバターゴースト|♀|100
+3|アルビノ|♀|40
+3|スーパーパステルGHI hetDG 66%クラウン 50%ゴースト|♂|40
+3|レッサーレオパードクラウン|♂|30
+3|GHI hetDG 66%クラウン 50%ゴースト|♂|25
+3|スポットノーズクラウン|♂|25
+3|パステルレオパードモハベ YB or アスファルト poss サイプレス 50%hetクラウン|♂|45
+3|ノーマル|♂|5
+3|ブラックヘッドhetゴースト|♂|12
+4|スーパーレッドストライプ|♂|
+4|BH ファントム ピンストライプ 50% het クラウン|♀|
+4|レモンバック 66% het ハイポ 50% het クラウン|♀|
+4|レオパード ラベンダーアルビノ 66% het クラウン|♂|
+4|ウーキー 66% het クラウン|♂|
+4|パープルパッション|♂|
+4|レッドストライプ|♂|
+4|BH モハベ het GS|♀|
+4|BH モハベ RG het GS|♂|
+4|BH モハベ RG het GS|♀|
+4|ブラックパステル パイボール het ラベンダーアルビノ|♀|
+4|ブラックパステル パイボール het ラベンダーアルビノ|♀|
+4|ブラックパステル パイボール het ラベンダーアルビノ|♂|
+4|ウーキー 66% het クラウン|♂|
+4|ウーキー 66% het クラウン|♀|
+4|DG het クラウン|♀|
+4|BH パステル クラウン|♀|
+4|BH パステル ランページ クラウン|♂|
+4|ランページ マホガニー RG|♂|
+4|パステル バンブー モハベ/レッサー 50% het ハイポ|♀|
+4|ブラックパステル レッサー クラウン|♂|
+4|スーパーエンチ レオパード YB het モナーク|♂|
+4|スーパーエンチ YB het モナーク|♀|
+4|エンチ レオパード YB het モナーク|♂|
+4|エンチ YB het モナーク|♀|
+4|エンチ YB het モナーク|♂|
+4|BH レオパード ランページ|♀|
+4|BH バター RG|♂|
+4|ブラックパステル バター RG|♀|
+4|BH ブラックパステル ランページ バター|♂|
+4|BH エンチ het ハイポ|♀|
+4|BH het ハイポ|♂|
+4|BH エンチ クラウン|♂|
+4|BH コンフュージョン YB 50% het DG PH ハイポ|♂|
+4|BH コンフュージョン 50% het DG PH ハイポ|♀|
+4|シナモン|♀|
+4|ゴブリン het ラベンダーアルビノ パイボール|♂|
+4|ゴブリン het ラベンダーアルビノ パイボール|♂|
+4|BH het ラベンダーアルビノ パイボール|♀|
+4|パイボール het DG 66% het MJ アザン|♂|
+5|コンフュージョン パイボール(ZERO パイボール)|♂|110
+5|RECO コンフュージョン クリプトン|♂|450
+5|RECO コンフュージョン クリプトン|♀|500
+5|RECO クラウン|♀|400
+5|ウーキー クラウン|♀|80
+5|ブラックヘッド ストレンジャー スポットノーズ クラウン|♂|160
+5|ブラックヘッド スポットノーズ het クラウン|♂|15
+5|het クラウン ①|♂|2
+5|het クラウン ②|♂|2
+5|パステル ファイア レオパード クラウン|♂|20
+5|パステル コンフュージョン|♂|20
+5|ブラックヘッド レオパード YB het クラウン パイボール|♂|40
+22|ストレンジャースポットノーズクラウン|♂|200|1
+22|クラウン|♂|15|1
+22|ストレンジャー het クラウン|♂|55|1
+22|ストレンジャークラウン|♀|150|1
+22|スポットノーズ 66%het クラウン|♂|5|1
+22|アスファルト 66%het クラウン|♂|25|1
+22|シナモンスポットノーズ poss アスファルト 66%het クラウン|♀|25|1
+22|シナモンアスファルト 66%het クラウン|♂|35|1
+22|シナモンスポットノーズアスファルト 66%het クラウン|♀|50|1
+22|アスファルトクラウン|♀|200|1
+22|パステル 66%dhet DG クラウン|♂|5|1
+22|パステル 66%dhet DG クラウン|♂|5|1
+22|パステル+α? 66%dhet DG クラウン|♂|8|1
+22|DG 66%het クラウン|♂|30|1
+22|パステル or スーパーパステル DG 66%het クラウン|♂|35|1
+22|パステル DG +α? 66%het クラウン|♂|50|1
+22|シナモン YB or アスファルトクラウン|♀|70|1
+22|スポットノーズクラウン het VPIアザン|♂|30|1
+22|het クラウン|♀|5|1
+22|クラウン poss アスファルト|♂|15|1
+22|クラウン poss アスファルト|♂|15|1
+22|シナモンクラウン poss アスファルト|♂|30|1
+22|エンチアスファルト het クラウン poss シナモン|♂|45|1
+22|シナモンスポットノーズアスファルト het クラウン|♀|100|1
+22|エンチスポットノーズアスファルトクラウン|♂|100|1
+22|モハベ 66%het クラウン 50%ゴースト|♀|10|1
+22|GHI 66%het クラウン 50%ゴースト|♂|20|1
+22|GHI 66%het クラウン 50%ゴースト|♂|20|1
+22|GHIモハベクラウン 50%ゴースト|♂|100|1
+22|シナモンスポットノーズ het クラウン|♀|20|1
+22|スポットノーズアスファルト het クラウン|♂|40|1
+22|シナモンアスファルトクラウン poss スポットノーズ|♂|55|1
+22|シナモンアスファルト het クラウン|♀|55|1
+22|シナモンスポットノーズアスファルト het クラウン|♀|110|1
+22|シナモンアスファルトクラウン poss スポットノーズ|♀|110|1
+22|スポットノーズクラウン|♂|30|1
+22|ストレンジャースポットノーズ 66%het クラウン|♂|60|1
+22|ストレンジャースポットノーズ 66%het クラウン|♀|70|1
+22|ストレンジャー het クラウン|♂|55|1
+22|ストレンジャー het クラウン|♂|55|1
+22|パステルレオパードストレンジャークラウン|♂|80|1
+22|パステルストレンジャークラウン|♀|100|1
+22|レオパードストレンジャークラウン|♀|180|1
+22|モハベ 66%dhet ゴーストクラウン|♂|5|1
+22|パステル 66%dhet ゴーストクラウン|♀|8|1
+22|パステルモハベクラウン 66%het ゴースト|♂|25|1
+22|コンフュージョン het ゴースト|♂|45|1
+22|コンフュージョン het ゴースト|♀|60|1
+22|コンフュージョン het ゴースト|♀|60|1
+22|ブラックパステルゴースト|♀|60|1
+22|ブラックパステルコンフュージョンゴースト|♂|200|1
+6|VPIアザン DG het クラウン|♀|640
+6|BP VPIアザン dhet DG クラウン|♀|240
+6|ローリー het DG|♀|
+6|ローリー het DG|♂|100
+6|ローリー dhet DG クラウン|♀|85
+6|ミモザ het VPIアザン(シャンパン+ハイポ)|♂|40
+6|ファントム ローリー het ハイポ|♀|70
+7|チョコレート クラウン|♀|60
+7|チョコレート クラウン|♂|50
+7|レッサー チョコレート クラウン|♀|70
+7|ウルトラメル het ゴースト パイボール|♀|90
+7|モハベ ウルトラメル het ゴースト パイボール|♀|100
+7|モハベ YB ウルトラメル het ゴースト パイボール|♀|110
+7|SN YB het ウルトラメル ゴースト パイボール|♀|35
+7|OD ファントム YB クラウン poss het パイボール|♂|60
+7|BH OD ファントム クラウン poss het パイボール|♀|100
+7|BH RG OD het クラウン poss het パイボール|♂|65
+7|ファントム クラウン poss het パイボール|♀|40
+7|アイボリー クラウン or het クラウン poss BH RG ファントム OD poss het パイボール|♀|50
+7|アイボリー クラウン or het クラウン poss BH RG ファントム OD poss het パイボール|♀|50
+7|アイボリー het クラウン poss BH RG ファントム OD poss het パイボール|♂|40
+8|パステル dhet TSKアザン ホワイトゴースト|♀|30
+8|スーパーパステル dhet TSKアザン ホワイトゴースト|♀|40
+8|スーパーパステルファイア TSKアザン het ホワイトゴースト|♀|160
+8|パステルファイア TSKアザン het ホワイトゴースト|♂|170
+8|GHI poss スーパーGHI|♂|50
+8|ノーマル|♀|5
+8|ノーマル het ウルトラメル|♀|3
+8|パステルゴースト|♂|15
+8|GHIゴースト|♀|60
+8|パステルエンチ DG|♂|25
+8|ブラックパステル het クラウン 50%het ゴースト|♀|35
+8|ブラックパステル het クラウン 50%het ゴースト|♂|25
+8|GHI TSKアザン 50%het アルビノ(パラドックス)|♂|100
+8|ブラックパステルエンチ het ゴースト|♀|25
+9|パステル ブラックヘッド 100% het アルビノ|♂|
+9|ライトニング(MJ アザン パイボール) 50% het アルビノ|♀|
+9|クラウン パイボール|♀|
+10|RS グラベル クラウン|♀|78
+10|KGB GHI クラウン|♀|68
+10|ウーキー クラウン|♂|68
+10|KGB GHI バナナ クラウン|♂|68
+10|ストレンジャー|♀|28
+10|ウーキー レオパード het クラウン|♀|45
+11|ファイア/ディスコ YB/グラベル het クラウン|♂|5
+11|チョコレート スポットノーズ het クラウン|♂|20
+11|レオパード dhet VPIアザン クラウン 50% het TSKアザン|♀|30
+11|GHI クラウン het VPIアザン 50% het TSKアザン|♂|148
+11|エンチ レース dhet VPIアザン クラウン|♂|148
+11|ブラックパステル エンチ レース dhet VPIアザン クラウン【SIGNATURE】|♂|178
+11|ブラックパステル エンチ dhet VPIアザン クラウン|♀|25
+11|ファイア グラベル 66% het パズル 66% het ハイポ|♂|8
+11|GHI チョコレート dhet クラウン ハイポ|♂|88
+11|ピンストライプ het クラウン 66% het ハイポ|♂|12
+11|レオパード dhet VPIアザン クラウン poss グラベル|♀|30
+11|GHI チョコレート ハイポ クラウン【SIGNATURE】|♂|390
+11|GHI ハイポ クラウン|♂|248
+11|バナナ シナモン het クラウン poss エンチ|♀|55
+11|(スーパー)BH ファントム HRA or シナモン poss het ハイポ クラウン|♂|25
+11|het パズル|♂|10
+11|アシッド het クラウン poss ハリケーン|♂|35
+11|アシッド ハリケーン スポットノーズ dhet ハイポ クラウン|♀|228
+11|ハイポ het クラウン poss ハリケーン|♀|35
+11|OD(グラベル) ハイポ|♂|58
+11|OD(グラベル) ハイポ het パズル|♂|148
+11|OD dhet ハイポ パズル|♀|78
+11|OD dhet ハイポ パズル|♀|78
+11|グラベル het ハイポ|♂|10
+11|グラベル het ハイポ|♀|15
+11|スペシャル クラウン|♂|35
+11|クラウン 50% het ハイポ|♂|15
+11|スペシャル スポットノーズ dhet ハイポ クラウン|♂|118
+11|スペシャル het クラウン 50% het ハイポ|♂|20
+11|スペシャル クラウン|♀|40
+11|スペシャル het クラウン 50% het ハイポ|♀|25
+11|ファイア RS YB or グラベル レース het パズル【SIGNATURE】|♂|248
+11|ファイア SN ストレンジャー|♂|45
+11|ファイア dhet VPIアザン クラウン|♂|35
+11|SN ストレンジャー het クラウン|♀|65
+11|ストレンジャー|♀|25
+11|クラウン|♀|25
+11|OD レオパード コンフュージョン het ハイポ|♀|88
+11|GHI het ハイポ|♀|38
+11|ブラックヘッド シナモン OD het ハイポ|♂|68
+11|ブラックヘッド シナモン het ハイポ|♀|58
+11|ブラックパステル モハベ ハイポ het クラウン|♀|88
+11|ブラックヘッド ブラックパステル レオパード クラウン|♂|168
+11|ブラックヘッド ファントム クラウン|♀|128
+11|ノーマル het ハイポ|♂|6
+11|サイプレス ストレンジャー 50% het クラウン|♂|88
+11|サイプレス 50% het クラウン|♂|22
+11|サイプレス ストレンジャー 50% het クラウン|♀|98
+11|スポットノーズ het VPIアザン 50% het クラウン|♀|24
+11|レオパード トロージャン クラウン 1100g|♀|128
+12|パステル エンチ ディンカー(ブラックタイプ) 66%het ゴースト|♂|15
+12|エンチ ディンカー(ブラックタイプ) 66%het ゴースト|♂|15
+12|パステル ディンカー(ブラックタイプ) 66%het ゴースト|♂|10
+12|モハベ レオパード ディンカー(グラナイトタイプ)|♀|20
+12|スパイダー VPIアザン ラベンダー|♂|200|1
+12|VPIアザン 100%het ラベンダー|♂|40|1
+12|VPIアザン 100%het ラベンダー|♂|40|1
+12|レオパード 100%het VPIアザン|♀|20|1
+12|レオパード VPIアザン|♀|50|1
+12|レオパード poss マホガニー 100%het VPIアザン|♂|20|1
+12|モハベレオパード 100%het モナーク|♀|60|1
+12|モハベレオパード 100%het モナーク|♂|50|1
+12|ノーマル 100%het モナーク|♂|25|1
+12|レオパード 100%het モナーク|♂|40|1
+12|レオパード 100%het モナーク|♂|40|1
+12|シナモンレオパードクラウン|♀|50|1
+12|シナモンレオパード 100%het クラウン|♂|20|1
+12|ノーマル 100%het ブラックアザン|♀|60|1
+12|ブラックアザン|♂|120|1
+12|ブラックアザン|♂|120|1
+12|ノーマル 100%het ブラックアザン|♂|30|1
+12|ノーマル 100%het ブラックアザン|♂|3|1
+12|パステルレッサーアシッド +α 100%het クラウン|♀|50|1
+12|パステルレッサーアシッド 100%het クラウン|♀|50|1
+12|レッサーアシッド +α 100%het クラウン|♀|40|1
+12|パステルアシッド 100%het クラウン|♀|40|1
+12|Dinker(Black Type) 100%het ゴースト|♀|20|1
+12|Dinker(Black Type) poss ブラックヘッド 100%het ゴースト|♂|20|1
+12|Dinker(Black Type) poss ブラックヘッド 100%het ゴースト|♂|20|1
+12|エンチ Dinker(Black Type) 100%het ゴースト|♂|20|1
+12|パステルNRマンダリンゴースト|♂|200|1
+12|モハベ ゴースト|♂|30|1
+12|パステルモハベNRマンダリン 100%het ゴースト|♂|100|1
+12|パズル|♀|100|1
+12|パズル|♂|85|1
+12|ノーマル 100%het パズル|♂|15|1
+12|バナナレッサーアダー|♀|100|1
+12|パステルエンチ Dinker(Black Type) ゴースト|♀|40|1
+12|イエローベリー Dinker(Black Type) 66%het ゴースト|♀|10|1
+12|エンチイエローベリー 66%het ゴースト|♀|15|1
+12|エンチイエローベリー Dinker(Black Type) 66%het ゴースト|♂|15|1
+12|ノーマル 66%het VPIアザン|♀|3|1
+12|ノーマル 66%het VPIアザン|♂|3|1
+12|ノーマル 66%het VPIアザン|♂|3|1
+12|GHIシナモン 100%het クラウン|♀|40|1
+12|シナモン 100%het クラウン|♀|30|1
+12|GHI 100%het クラウン|♀|30|1
+12|GHI 100%het クラウン|♂|20|1
+12|ノーマル 100%het クラウン|♂|3|1
+13|マホガニー het エンハンサー poss GS|♀|20
+13|レオパード|♀|10
+13|ローリー|♀|
+13|ブラックパステル DG|♀|40
+13|YB DG|♀|40
+13|YB het DG|♀|15
+13|ローリー レオパード|♂|50
+13|het ブラックレース|♂|10
+13|OD het クラウン poss het DG|♂|15
+13|ノーマル|♂|10
+13|GHI|♂|20
+13|YB DG|♂|30
+13|YB het DG|♂|10
+13|パステル ブラックヘッド het クラウン poss het DG|♂|20
+13|モハベ ローリー het クラウン|♂|
+14|チョコレート YB パステル クラウン|♀|60
+14|GHI モハベ コンフュージョン パステル クリプトン 50% het ゴースト poss チョコレート|♀|230
+14|コンフュージョン スポットノーズ パステル クリプトン|♀|140
+14|ブラックピューター コンフュージョン ストレンジャー レオパード クリプトン poss YB|♀|280
+14|ブラックパステル バター レオパード クリプトン poss YB|♂|100
+14|GHI モハベ チョコレート コンフュージョン クラウン het ゴースト|♀|800
+14|モハベ チョコレート コンフュージョン クラウン|♀|260
+14|チョコレート レッドストライプ クラウン|♂|38
+14|パステル GHI スポットノーズ het クラウン 50% het VPI DG ゴースト|♂|40
+14|モハベ チョコレート スポットノーズ クラウン het DG ゴースト|♂|400
+14|パステル GHI モハベ チョコレート クラウン het VPI DG ゴースト|♀|1200
+14|モハベ チョコレート バナナ クラウン het ゴースト|♀|170
+14|レオパード モハベ YB/アスファルト poss スーパーレオパード|♀|15
+14|アイボリー het クラウン poss ブラックパステル スポットノーズ レオパード ストレンジャー ハリケーン|♀|65
+14|パワーボール レオパード クラウン|♂|80
+14|ブラックパステル YB コンフュージョン ストレンジャー クラウン|♀|1500
+14|パステル バター ストレンジャー スポットノーズ het クラウン poss YB|♀|65
+14|ブラックパステル バター ストレンジャー スポットノーズ クリプトン poss YB|♀|250
+14|パステル dhet DG VPI(RTB)|♀|70
+23|YB or アスファルト het クラウン|♂|6|1
+23|ディスコ or ファイア YB or アスファルト het クラウン|♂|8|1
+23|パステルレオパード poss RS クラウン het デザートゴースト|♂|35|1
+23|レオパードスパイダー VPIアザン 50% het パイボール|♂|40|1
+23|ゴースト het VPIアザン|♂|45|1
+23|バンブーレオパード Poss シナモン VPIアザン 50% het パイボール|♂|50|1
+23|バンブーレオパードスパイダー VPIアザン 50% het パイボール|♂|50|1
+23|パステルレオパードクラウン|♀|30|1
+23|パステルスポットノーズ DH デザートゴーストクラウン|♀|35|1
+23|パステルレオパード het クラウン 66% het ラベンダー|♂|20|1
+23|パステルラベンダークラウン|♂|100|1
+23|パステルレオパードクラウン 66% het ラベンダー|♀|35|1
+23|ストレンジャー DH VPIアザンクラウン|♂|65|1
+23|Poss チョコレート het VPIアザン 66% het ゴースト Poss het DG|♂|30|1
+23|Poss チョコレート het VPIアザン 66% het ゴースト Poss het DG|♂|30|1
+23|YB or グラベル 50% het モンスーン|♂|5|1
+23|YB or グラベル 50% het モンスーン|♂|5|1
+23|YB or グラベル 50% het モンスーン|♂|20|1
+23|YB or グラベル 50% het モンスーン|♀|8|1
+23|YB or グラベル 50% het モンスーン|♀|8|1
+23|エンチ OD レオパード het デザートゴースト 50% het クラウン|♂|25|1
+23|デザートゴースト 50% het クラウン|♂|35|1
+23|パステルエンチ Poss OD デザートゴースト 50% het クラウン|♂|45|1
+23|エンチ OD レオパード デザートゴースト 50% het クラウン|♂|50|1
+23|het クラウン 66% het デザートゴースト|♀|15|1
+23|アシッド het クラウン 66% het デザートゴースト|♂|60|1
+23|アシッド het クラウン 66% het デザートゴースト|♀|85|1
+23|RS クラウン 66% het デザートゴースト|♀|60|1
+23|アシッド Poss RS クラウン 66% het デザートゴースト|♂|110|1
+23|アシッド Poss RS クラウン 66% het デザートゴースト|♂|110|1
+23|クラウン|♂|15|1
+23|クラウン|♂|15|1
+23|クラウン|♂|15|1
+23|クラウン|♀|25|1
+23|レッサー het VPIアザン 66% het デザートゴースト|♂|18|1
+23|レッサー het VPIアザン 66% het デザートゴースト|♂|18|1
+23|レッサー het VPIアザン 66% het デザートゴースト|♀|5|1
+23|パステル het VPIアザン 66% het デザートゴースト|♂|18|1
+23|パステル het VPIアザン 66% het デザートゴースト|♂|18|1
+23|Poss チョコレート 66% het クラウン|♂|6|1
+23|Poss チョコレート 66% het クラウン|♂|6|1
+23|レオパードスポットノーズ 66% het クラウン|♂|40|1
+23|チョコレートレオパードスポットノーズ 66% het クラウン|♂|45|1
+23|クラウン|♀|25|1
+23|パステル TH VPIアザン デザートゴーストクラウン|♂|45|1
+23|パステル TH VPIアザン デザートゴーストクラウン|♂|45|1
+23|パステル TH VPIアザン デザートゴーストクラウン|♀|80|1
+23|パステル TH VPIアザン デザートゴーストクラウン|♀|80|1
+23|Poss RS クラウン DH VPIアザン デザートゴースト|♂|110|1
+23|パステルクラウン DH VPIアザン デザートゴースト|♂|110|1
+23|VPIアザン|♂|30|1
+23|ピンストライプ VPIアザン|♂|40|1
+23|トリックピンストライプ VPIアザン|♂|75|1
+23|DH VPIアザン ゴースト|♂|15|1
+23|YB DH VPIアザン ゴースト|♂|25|1
+23|DH VPIアザン ゴースト|♀|30|1
+23|YBシャンパン DH VPIアザン ゴースト|♂|40|1
+23|ゴースト het VPIアザン|♂|45|1
+23|YBシャンパンゴースト het VPIアザン|♂|65|1
+23|YBゴースト het VPIアザン|♀|80|1
+15|モハベDG poss キャリコ 50% het ハイポ|♀|40
+15|モハベDG poss キャリコ 50% het ハイポ|♀|40
+15|DG 50% poss het GS|♂|40
+15|ODモハベDG 50% het ハイポ エクストリームジーン|♂|58
+15|ファイアフライODモハベDG 50% het ハイポ エクストリームジーン|♀|98
+15|パステルモハベOD DG 50% het ハイポ エクストリームジーン|♀|98
+15|パステルモハベOD DG 50% het ハイポ エクストリームジーン|♀|98
+15|パステルモハベOD DG 50% het ハイポ エクストリームジーン|♀|98
+15|パステルモハベOD DG 50% het ハイポ エクストリームジーン|♀|100
+15|アスファルト 50% het DG|♀|20
+15|OD YB RS het DG poss het GS|♀|40
+15|SN RS YB het DG poss het GS|♀|40
+15|RS YB GS poss het DG ハイポ|♀|60
+15|エンチ 50% poss het DG GS クラウン|♀|10
+15|YB DG 50% het クラウン|♂|40
+15|エンチBPサイプレスYB 50% het DG GS クラウン|♂|40
+15|アシッドモハベ 66% het DG クラウン|♂|50
+15|レオパードクラウン het DG|♂|50
+15|RS YB het DG クラウン 50% poss het GS|♀|50
+15|OD YB キャリコ シナモン|♀|30
+15|YBオレンジクラッシュ|♂|60
+15|ファイアエンチオレンジクラッシュ|♂|60
+15|パステルレオパードオレンジクラッシュ|♂|60
+15|バターYBオレンジクラッシュ|♀|80
+15|レオパードオレンジクラッシュピンストライプ|♀|100
+15|ファイアアシッドYBオレンジクラッシュ|♂|100
+15|オレンジクラッシュシナモンベイカースペシャル|♀|100
+15|ノーマル het クラウン|♀|10
+15|シャンパン het クラウン|♂|20
+15|シャンパン het クラウン|♀|25
+15|クラウン poss ディンカー|♂|25
+15|パステルエンチクラウン|♂|30
+15|スペシャル サイプレス het クラウン|♀|30
+15|バターシャンパン het クラウン|♂|30
+15|モハベクラウン|♂|30
+15|バナナエンチピン het クラウン|♀|40
+15|GHIモハベ het クラウン|♀|40
+15|エンチ シナモン YB クラウン|♂|40
+15|RS YB クラウン|♂|40
+15|YB クラウン|♀|40
+15|RS YB SN het クラウン|♀|50
+15|スーパーOD RS het クラウン|♀|50
+15|クラウン poss ストレンジャーディンカー|♂|50
+15|ファイアSNクラウン|♀|60
+15|SOD HGW het クラウン|♀|60
+15|OD YB クラウン|♀|60
+15|スーパーバナナサイプレス 66% het クラウン|♀|70
+15|コンフュージョン het クラウン|♀|80
+15|パステルバンブーSNクラウン|♀|80
+15|エンチSN YBクラウン|♀|80
+15|BPモハベクラウン|♀|80
+15|OD HGW ハリケーン het クラウン|♂|80
+15|シナモンSN OD/YBクラウン|♂|90
+15|シナモンSN OD/YBクラウン|♂|90
+15|モハベストレンジャーSNクラウン|♂|120
+15|ODYBファイアサイプレスシナモンクラウン|♂|130
+15|モハベエンチストレンジャーSNクラウン|♀|180
+15|OD ファイア レオパード het クラウン|♀|30
+15|ファイアクラウン|♀|50
+15|クリスタルストレンジャークラウン|♀|240
+15|OD het クラウン パイボール|♀|40
+15|アイボリーパイボール het クラウン|♂|80
+15|バナナ シナモン パイボール het クラウン poss het ハイポ|♀|80
+15|OD ファイア パイボール het クラウン|♀|90
+15|BHレオパードシナモンYBクラウン het パイボール|♂|150
+15|OD エンチ バニラ レオパード|♀|40
+15|OD het トライストライプ|♂|20
+15|ODファイア het トライストライプ|♂|20
+15|ODエンチ het トライストライプ|♂|20
+15|ODファイアエンチ het トライストライプ|♀|25
+15|ODファイア het トライストライプ|♀|25
+15|YB ハイポ|♂|20
+15|ミモザ(ハイポシャンパン) 50% het DGクリプティック|♀|50
+15|モハベチョコレート het ハイポDG|♂|30
+15|YB het ハイポ DG poss het クラウン パイボール|♀|40
+15|パステル het ハイポDGクラウン|♂|40
+15|パステル het ハイポDGクラウン|♂|40
+15|BP DG het ハイポ 66% het クラウンパイボール|♂|60
+15|ノーマル het ハイポDGクラウン|♀|70
+15|DG het ハイポクラウン|♂|150
+15|パステルモハベDG het ハイポクラウン|♂|250
+15|ODモハベハイポ het DGクラウン|♂|250
+15|ハイポ het DG パイボール|♀|70
+15|ノーマル het ハイポ 66% het クラウン|♂|10
+15|ノーマル het ハイポ 66% het クラウン|♀|10
+15|ノーマル het ハイポ 66% het クラウン|♂|10
+15|ノーマル het ハイポ 66% het クラウン|♂|10
+15|ノーマル het ハイポ 66% het クラウン|♀|10
+15|ハイポ 66% het クラウン|♂|25
+15|ファイア サイプレス het クラウン 50% poss het ハイポ|♂|30
+15|HRA het ハイポ 66% het クラウン|♀|30
+15|ハイポ 66% het クラウン|♀|30
+15|サイプレス het ハイポ クラウン 50% poss het GS|♀|40
+15|レオパード SN het ハイポ クラウン|♀|40
+15|BH het ハイポ クラウン|♀|40
+15|OD RS クラウン poss het ハイポ|♂|40
+15|GHI YB het ハイポ クラウン|♀|50
+15|YB ハイポ het クラウン|♀|50
+15|BH YB ハイポ het クラウン|♂|60
+15|BH レッサー クラウン het ハイポ|♂|70
+15|SOD RS レオパード het クラウン 50% poss het ハイポ|♀|70
+15|SN クラウン het ハイポ|♀|70
+15|HRAハイポ 66% het クラウン|♂|80
+15|OD het ハイポパズル|♀|50
+15|モハベ het パズル|♀|20
+15|ODバニラSNモハベ het パズル|♂|50
+15|ハリケーンスプリット 66% het ラベンダー|♂|280
+15|SN 50% het モンスーン|♀|20
+15|YB 50% het モンスーン|♀|20
+15|SN YB 50% het モンスーン|♂|30
+15|SN YB 50% het モンスーン|♂|30
+15|バンブー 50% het モンスーン|♀|50
+15|グレイル(ラベンダークラウン)|♀|200
+15|パステル|♂|10
+15|パステル|♀|10
+15|パステルシャター 50% het ハイポクラウン|♂|40
+15|SODYBエンチキャリコスパイダー|♂|90
+15|ファイアフライ|♀|20
+15|ホワイトダイヤモンド(スーパールッソ)|♂|90
+15|ホワイトダイヤモンド(スーパールッソ)|♀|90
+16|バナナチョコレート het クラウン(RS)(FM)|♂|60
+16|ブラックパステルシンダー het VPIアザン|♀|65
+16|スーパーOD エンチ レオパード YB パイボール|♀|
+16|OD エンチ レオパード パイボール|♀|
+16|クラウン|♀|38
+16|OD YB クラウン het DG|♂|
+16|VPIアザン バンブルビー het DG|♀|118
+16|VPIアザン モハベ スパイダー|♀|58
+16|シンダー het DG|♀|48
+16|ファイア スポットノーズ コンフュージョン RS YB クラウン|♂|178
+16|エンチ ファイア スポットノーズ RS YB クラウン|♂|88
+16|エンチ スポットノーズ RS YB クラウン|♀|88
+16|コンフュージョン ストレンジャー YB レース クラウン|♂|358
+16|ストレンジャー コンフュージョン レース YB het クラウン|♂|198
+16|ストレンジャー アシッド クラウン|♂|198
+16|アシッド クラウン|♂|78
+16|スーパーOD エンチ レオパード YB パイボール|♂|78
+16|スーパーOD エンチ YB パイボール|♀|78
+16|スーパーOD YB パイボール|♀|78
+16|OD エンチ レオパード YB パイボール|♀|48
+16|スーパーOD エンチ YB het パイボール|♀|38
+16|OD エンチ レオパード YB het パイボール|♂|20
+16|マホガニー パイボール|♂|58
+16|ブラックパステル コンフュージョン|♀|48
+16|ブラックパステル ウーキー クラウン(RS)|♂|148
+16|ブラックパステル ウーキー クラウン(RS)|♀|158
+16|ブラックパステル ウーキー クラウン|♂|138
+16|ウーキー クラウン|♂|108
+16|ウーキー クラウン|♀|118
+16|ブラックパステル ウーキー het VPIアザン(RS)|♀|258
+16|ブラックパステル クラウン het VPIアザン|♀|108
+16|スポットノーズ クラウン|♂|38
+16|スポットノーズ YB クラウン|♀|78
+16|スポットノーズ YB クラウン|♀|30
+16|チョコレート クラウン|♀|78
+16|クラウン|♀|28
+16|ストレンジャー バナナ クラウン(FM)|♂|138
+16|バナナ コンフュージョン クラウン|♂|118
+16|ストレンジャー コンフュージョン クラウン|♂|198
+16|ストレンジャー コンフュージョン クラウン|♀|198
+16|ストレンジャー クラウン|♂|88
+16|ストレンジャー クラウン|♀|98
+16|OD スポットノーズ DG クラウン|♀|298
+16|OD レッサー スポットノーズ YB DG クラウン|♀|348
+16|OD レオパード DG クラウン|♀|258
+16|OD レッサー レオパード クラウン het DG|♀|68
+16|OD YB クラウン het DG|♀|88
+16|OD レオパード クラウン het DG(YB)|♀|88
+16|OD レオパード クラウン het DG|♂|48
+16|OD スポットノーズ クラウン het DG|♀|108
+16|OD レッサー クラウン het DG(YB)|♂|48
+16|OD DG het クラウン|♂|48
+16|OD クラウン het DG|♂|28
+16|OD スポットノーズ YB DG het クラウン|♀|128
+16|OD レオパード YB dhet DG クラウン|♀|38
+16|OD レッサー dhet DG クラウン|♀|28
+16|OD dhet DG クラウン|♀|28
+16|OD レオパード dhet DG クラウン|♂|28
+16|OD スポットノーズ dhet DG クラウン|♂|28
+16|OD ブラックピューター クラウン|♂|48
+16|OD YB クラウン|♀|48
+16|レオパード dhet ラベンダー クラウン 50% poss het パイボール|♀|38
+16|パステル SN コンフュージョン YB クラウン|♀|168
+16|パステル SN コンフュージョン YB クラウン|♂|198
+16|パステル SN コンフュージョン YB クラウン|♀|198
+16|SN コンフュージョン RS YB クラウン|♀|248
+16|RS YB クラウン|♀|58
+16|SN コンフュージョン RS YB het クラウン|♀|128
+16|コンフュージョン RS YB het クラウン|♀|108
+16|RS YB het クラウン|♂|28
+16|スポットノーズ RS YB het クラウン|♂|28
+16|ファイア スポットノーズ コンフュージョン YB クラウン|♀|208
+16|ファイア スポットノーズ YB クラウン|♀|78
+16|ファイア YB クラウン|♂|38
+16|OD スポットノーズ コンフュージョン RS YB クラウン|♀|480
+16|OD ファイア スポットノーズ コンフュージョン YB クラウン|♂|298
+16|OD バナナ ファイア スポットノーズ コンフュージョン YB クラウン(FM)|♂|348
+16|VPIアザン het クラウン|♀|78
+16|パステル dhet VPIアザン クラウン|♀|28
+16|dhet VPIアザン クラウン|♀|28
+16|レオパード DG dhet VPIアザン クラウン|♂|178
+16|レオパード thet VPIアザン クラウン|♂|58
+16|バンブルビー VPIアザン DG|♂|418
+16|パステル VPIアザン DG|♂|398
+16|VPIアザン het DG|♂|78
+16|キラービー dhet VPIアザン DG|♂|20
+16|バンブルビー dhet VPIアザン DG|♀|38
+16|スーパーパステル dhet VPIアザン DG|♂|18
+16|ファイアビー VPIアザン het DG|♀|78
+16|パステル OD dhet VPIアザン DG|♂|28
+16|スーパーウーキー クラウン|♂|480
+16|スーパーウーキー クラウン|♀|480
+16|スーパーウーキー RS クラウン|♂|490
+16|ウーキー RS YB クラウン|♀|148
+16|ウーキー YB クラウン|♂|118
+16|GHI コンフュージョン クラウン|♀|158
+16|GHI クラウン|♀|68
+16|レッサー BH コンフュージョン YB クラウン|♂|208
+16|レッサー BH SN コンフュージョン YB het クラウン|♂|148
+16|BH SN コンフュージョン YB het クラウン|♀|148
+16|ブラックヘッド YB クラウン|♂|58
+16|ブラックヘッド YB het クラウン|♂|38
+16|レオパード クラウン|♀|38
+16|ブレード SN コンフュージョン YB クラウン|♂|198
+16|SN コンフュージョン YB クラウン|♀|198
+16|ブレード SN コンフュージョン YB het クラウン|♂|108
+17|チョコレート サイプレス het クラウン 50% het ハイポ|♀|60
+17|バター サイプレス クラウン|♀|98
+17|パステル バター サイプレス クラウン het ハイポ|♂|98
+17|パステル バター サイプレス クラウン 50% het ハイポ|♀|180
+17|ファイアフライ SN クラウン|♂|58
+17|ファイアフライ SN クラウン|♀|78
+17|エンチ het クラウン|♂|15
+17|パステル レオパード ブレード サイプレス クラウン|♀|120
+17|パステル YB サイプレス クラウン|♂|120
+17|パステル BP サイプレス het クラウン poss YB|♂|60
+17|スーパーパステル BP サイプレス het クラウン poss YB|♂|60
+17|クラウン|♀|40
+17|パステル エンチ サイプレス クラウン|♂|110
+17|サイプレス クラウン|♀|90
+17|パステル SN VPI クラウン|♀|390
+17|SN VPI het クラウン|♀|128
+17|BP het クラウン 50% het ウルトラメル|♂|30
+17|SN ウルトラメル|♀|90
+17|RS YB(OD) クラウン|♀|80
+17|シナモン het ハイポ 50% het トライストライプ|♀|30
+17|シナモン het ハイポ 50% het トライストライプ|♀|30
+17|シナモン スパイダー het ハイポ poss GHI|♀|50
+17|ハイポ|♀|40
+17|ピンストライプ RS YB クラウン|♀|80
+17|RS YB クラウン poss het ハイポ|♀|80
+17|ピンストライプ het クラウン poss het ハイポ|♀|20
+17|YB パイボール|♀|70
+17|フレイム YB het パイボール|♀|30
+17|フレイム YB het パイボール|♀|30
+17|パステル レオパード het トライストライプ 50% het TSK|♀|40
+17|パステル TSK 66% het ハイポ|♂|60
+17|SN YB (RS, OD) het クラウン|♂|40
+17|YB (OD) クラウン|♂|40
+17|パステル シナモン ファイア het ハイポ|♂|30
+17|シナモン モハベ het ハイポ|♂|30
+17|エンチ ピンストライプ RS YB クラウン|♂|80
+17|パイボール|♂|40
+17|エンチ SP パステル TSK 66% het トライストライプ|♂|150
+17|パステル TSK 66% het トライストライプ|♂|90
+17|66% dhet TSK トライストライプ|♀|20
+17|ファイア BH ピンストライプ バター RG ハイポ 50% het クラウン|♀|130
+17|ファイア バター ピンストライプ het ハイポ 50% het クラウン|♂|40
+17|ハイポ 50% het クラウン poss RG|♀|40
+17|BH バター poss RG het ハイポ 50% het クラウン|♀|70
+17|パステル クラウン het VPI|♂|50
+17|YB VPI クラウン|♂|198
+17|ハリケーン YB dhet VPI クラウン|♂|158
+17|ハリケーン YB dhet VPI クラウン|♀|178
+17|サイプレス het クラウン|♂|30
+17|サイプレス het クラウン|♂|30
+17|サー サイプレス het クラウン|♂|188
+17|サー サイプレス het クラウン|♂|188
+17|ストレンジャー モハベ dhet VPI クラウン|♀|158
+17|パステル ストレンジャー SN dhet VPI クラウン|♀|168
+17|パステル SN クラウン het VPI|♀|70
+17|パステル SN クラウン het VPI|♀|70
+17|パステル ストレンジャー モハベ クラウン het VPI|♂|298
+17|バター トライストライプ|♂|120
+17|サイプレス チョコレート het クラウン 50% het ハイポ|♀|80
+17|パステル クラウン|♀|40
+17|エンチ het クラウン|♀|10
+17|VPI GS|♀|80
+17|dhet VPI クラウン|♀|30
+17|OD het トライストライプ|♂|20
+17|OD het トライストライプ|♀|40
+17|OD het クラウン|♂|15
+17|BBP パステル レオパード YB het クラウン|♂|40
+17|バター het トライストライプ|♂|30
+18|thetアルビノ、VPIアザン、クラウン|♂|30
+18|パイボール 50%hetdhetラベンダーアルビノVPIアザン|♀|49
+18|パイボール 50%hetdhetラベンダーアルビノVPIアザン|♂|42
+18|パイボール 50%hetdhetラベンダーアルビノVPIアザン|♂|39
+18|パイボール 50%hetdhetラベンダーアルビノVPIアザン|♂|39
+18|パステルhetクラウン|♀|18
+18|パステルクラウン|♀|45
+18|コンフュージョンクラウン|♂|120
+18|ノーマルhetVPIアザン 50%hetパイボール|♀|18
+18|モハベVPIアザン 50%hetパイボール|♀|90
+18|ノーマルhetVPIアザン 50%hetパイボール|♀|18
+18|ファイアレッサーhetゴースト|♂|20
+18|ファイアレッサーゴースト|♂|40
+18|BHファイアフライゴースト|♀|60
+18|ODバニラクリーム 50%hetゴースト|♀|22
+18|マホガニーhetパイボール|♂|20
+18|マホガニーhetパイボール|♀|25
+18|パステルコンフュージョンhetクラウン|♂|90
+18|パステルコンフュージョンhetクラウン|♂|90
+18|パステルコンフュージョンhetクラウン|♂|90
+18|ファイアフライdhetクラウン、ゴースト|♂|25
+18|ODクラウン|♀|45
+18|クラウンpossOD|♀|40
+18|クラウンpossOD|♂|30
+18|クラウンpossOD|♀|40
+18|クラウンpossOD|♂|30
+18|シナモンdhetウルトラメルパイボール 50%hetVPIアザン|♂|25
+18|ノーマルdhetウルトラメルパイボール 50%hetVPIアザン|♂|22
+18|シナモンdhetウルトラメルパイボール 50%hetVPIアザン|♂|25
+18|ノーマルdhetウルトラメルパイボール 50%hetVPIアザン|♀|26
+18|BHhetゴースト|♂|
+18|エンチピンストライプバナナパイボール|♂|120
+18|パステルエンチピンストライプバナナパイボール|♂|100
+18|パステルエンチパイボール|♂|40
+18|パステルエンチパイボール|♀|45
+18|ミスティックorモハベhetパイボール|♀|18
+18|dhetラベンダーアルビノパイボール、 50%hetVPIアザン|♀|25
+18|dhetラベンダーアルビノパイボール、 50%hetVPIアザン|♀|25
+18|dhetラベンダーアルビノパイボール、 50%hetVPIアザン|♂|15
+18|dhetラベンダーアルビノパイボール、 50%hetVPIアザン|♀|25
+18|dhetラベンダーアルビノパイボール、 50%hetVPIアザン|♀|25
+18|dhetラベンダーアルビノパイボール、 50%hetVPIアザン|♂|15
+19|hetバットマン(レオパードSNhetクラウン)|♂|40
+19|スーパーパステルhetクラウン 50%hetDG|♀|28
+19|レッサーDG|♀|50
+19|バナナクラウン|♂|60
+19|バナナモハベdhetウルトラメルクラウン|♂|70
+19|GHIモハベ|♂|40
+19|GHIモハベ|♀|40
+19|パステルGHIレッサー|♂|45
+19|スポットノーズ 66%hetクラウン|♂|25
+19|ボンゴアスファルト|♂|40
+19|ボンゴアスファルト|♀|45
+19|RSアスファルト|♀|35
+19|ブラックヘッドファイア 66%hetクラウン|♂|35
+19|ブラックヘッドファイア 66%hetクラウン|♀|40
+19|スーパーパステルバニラDG 50%hetクラウン|♂|65
+19|スーパーパステル 66%hetDG 50%hetクラウン|♀|30
+19|モハベYBパイボール|♂|65
+19|バンブルビーレオパード 66%hetDG 50%hetクラウン|♂|40
+19|SN HRA hetクラウン 66%hetアルビノ|♀|45
+19|アルビノhetクラウン|♂|55
+19|パステルレオパード 66%hetDG 50%hetクラウン|♂|30
+19|クラウンhetVPIアザン|♂|50
+19|チョコレートレッサー|♀|35
+19|チョコレートレッサー|♂|30
+19|パステルdhetパズルアルビノ|♀|45
+19|パステルdhetパズルアルビノ|♂|40
+19|パステルファントムYB 50%hetパイボール|♀|30
+19|バナナファントムバンブルビー 50%hetパイボール|♂|55
+19|バナナピンhetクラウン|♂|50
+19|パステルクラウン|♀|50
+19|ファイアパイボール|♂|65
+19|バナナエンチクラウン|♂|65
+19|スーパーパステルYB 66%hetパズルハイポ|♂|45
+19|パステルHRA 66%hetパズルハイポ|♂|40
+19|チョコレートHRA 66%hetパズルハイポpossYB|♂|50
+19|パステルチョコレートHRAパズル 50%hetハイポ|♀|250
+19|パステルチョコレートhetパズル 50%hetハイポ|♀|65
+19|VPIアザンクラウン|♀|180
+19|クラウン 66%hetVPIアザン|♂|40
+19|パステルバターレオパードスパイダーDG 50%hetクラウン|♀|85
+19|ストレンジャーhetクラウン|♀|45
+19|パステルマホガニーhetクラウン|♀|35
+19|RS YB クラウン|♂|50
+19|BP SN hetクラウン|♂|30
+19|パイボール|♀|45
+19|パステルdhetパズルアルビノ|♀|45
+19|ノーマルdhetパズルアルビノ|♀|25
+19|レオパード 66%hetグレイル|♀|40
+19|YB/グラベル 66%hetゴースト|♂|25
+19|パステルエンチ 66%hetゴースト|♀|
+19|レモンブラスト 66%hetDG|♂|25
+19|バター 66%hetDG 50%hetクラウン|♀|
+20|ブラックパステル OD アシッド dhet DG, パイボール|♂|85
+20|アシッド dhet DG, パイボール|♂|80
+20|レッドヘッド レオパード OD クラウン het DG|♂|200
+20|YB クラウン het DG|♂|55
+20|YB クラウン het DG|♀|55
+20|OD YB レオパード dhet DG, クラウン|♀|50
+20|GHI dhet ハイポ, クラウン|♂|85
+20|GHI dhet ハイポ, クラウン|♀|90
+20|パステル het ハイポ 66% het トライストライプ 50% het DG|♀|10
+20|パステル ハーレクイン het ハイポ 66% het トライストライプ 50% het DG|♀|10
+20|ハリケーン レオパード het ハイポ|♂|85
+20|エンチ レオパード het ハイポ|♀|40
+20|ブラックヘッド シナモン OD het ハイポ|♂|75
+20|パステルモハベ GHI poss トライデント DG|♂|120
+20|ノーマル thet TSKアザン, DG, パズル|♂|70
+20|ノーマル thet TSKアザン, DG, パズル|♀|70
+20|BH シナモン het クラウン(RTB)|♂|35
+`;
+</script><script>
+(function(){
+var G=[
+{name:'あたたかい黄・オレンジ',title:'あたたかい色の人',tagline:'黄色やオレンジに目がいくタイプ',desc:'体に差す黄色やオレンジの色味に惹かれます。鮮やかさや、あたたかい印象を重視して選ぶと満足しやすいです。',lines:['パッと目を引く、黄色やオレンジの大きなパッチ','地の色に、卵の黄身のようなあたたかい黄色が差している']},
+{name:'淡くやわらかい色',title:'やわらかい淡色の人',tagline:'霞んだ優しい色が好きなタイプ',desc:'色がやさしく薄まった、やわらかい見た目に惹かれます。',lines:['茶色が抜けて、パステル画のようにふんわり霞んでいる','全体が明るく、コントラストが弱いやわらかい体']},
+{name:'自然な濃い色',title:'自然な色が好きな人',tagline:'野生らしい落ち着きが好きなタイプ',desc:'派手さより、ボールパイソンらしい自然な色の深みに惹かれます。',lines:['ほぼ野生のままの、茶と黒のしっかりした柄','飾らない自然な模様で、色だけが深く落ち着いている']},
+{name:'黒・暗色',title:'渋い黒の人',tagline:'暗く締まった色が好きなタイプ',desc:'黒や濃い茶の、引き締まった見た目に惹かれます。',lines:['真っ黒に近い体で、光の当たり方で模様が浮かぶ','黒や濃い茶ばかりで、明るい色がほとんど入らない']},
+{name:'灰・紫の寒色',title:'ひんやり寒色の人',tagline:'灰色や紫の幻想的な色が好きなタイプ',desc:'灰色、銀色、ラベンダーなど、寒色寄りの色に惹かれます。',lines:['灰色や銀色の、金属のように冷たく見える体','薄紫やラベンダーに寄った、青みのある色']},
+{name:'白',title:'白に惹かれる人',tagline:'明るく、すっきりした見た目が好きなタイプ',desc:'白が主役の見た目に惹かれます。',lines:['体の大部分が白く、その上に色が少し差している','白地に目の色が際立つ、真っ白に近い見た目']},
+{name:'すっきりした線',title:'すっきり柄の人',tagline:'線やシンプルな柄が好きなタイプ',desc:'背中の線や、減った模様のすっきりした見た目に惹かれます。',lines:['背中の中央を1本の線が、頭から尾まで通っている','側面の模様が減って、線やドットだけで構成されている']},
+{name:'目玉模様の変化',title:'目玉模様にこだわる人',tagline:'模様の形そのものが好きなタイプ',desc:'背中の目玉模様の大きさや形、あるいは模様が消えたなめらかさに惹かれます。',lines:['背中の目玉模様が、大きくぼってりと太い','目玉模様の中が抜けたり、形が普通と違って見える']},
+{name:'にぎやかな柄',title:'ごちゃごちゃ柄の人',tagline:'にぎやかで予測できない柄が好きなタイプ',desc:'網目状の線や崩れた模様など、にぎやかな柄に惹かれます。',lines:['細い線が蜘蛛の巣や網目のように、体中に走る','模様が崩れてつながり、とにかくごちゃっとしている']},
+{name:'掛け合わせ',title:'組み合わせで見る人',tagline:'掛け合わせの妙が好きなタイプ',desc:'複数の遺伝子が合わさった、華やかな見た目に惹かれます。',lines:['淡い黄色の地に、ひび割れや地図のような黒い細線が走っている','白・ピンク・クリーム色が混ざった柔らかい体に、雲のような模様']}
+];
+var PL=[
+['ひと目でわかる明るい黄色が、いちばん映える','オレンジ色の体が、日だまりのようにあたたかい'],
+['色が抜けたような、ふんわり優しい雰囲気','コントラストが低く、やわらかい色味でまとまっている'],
+['野生の姿に近い、地味だけど味のある色','飾らない自然な柄と色が、いちばん落ち着く'],
+['黒っぽい体が、光を受けて深く沈んで見える','濃い色の体に、模様だけがうっすら浮かぶ'],
+['銀や灰色の体が、金属のように冷たく光る','成長とともに紫がかった灰色に変わっていく神秘的な体'],
+['白い体のなかに、色のパッチが少しだけ散っている','雪のように白く、ほかの色を寄せつけない見た目'],
+['背中の線が、体の長さを引き立てている','余計な模様がなく、線だけで勝負している'],
+['大きな目玉模様が並んでいて、柄そのものが主役','模様の形がふつうと違う、ちょっとした違和感が楽しい'],
+['網目や崩れた柄が、見るたびに違う表情をつくる','柄がごちゃっとしていて、見ていて飽きない'],
+['黄色と白のパッチに、細い黒線が重なった派手な体','霞んだタンの体に、焦げ茶の濃い背線が通っている']];
+function lineText(g,i,p){return p?PL[g][i%PL[g].length]:G[g].lines[i];}
+var N=G.length,PROMPTS=['どっちの見た目が好き?','つい目がいくのは?','飼うなら、どっち?','見ていて落ち着くのは?'],CORDER=[0,2,4,6,8,1,3,5,7,9],TOTAL=10;
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(id){return document.getElementById(id)};
+var S=null,HIST=[],lock=false;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function line(g){var p=S.pool[g],i=p[S.used[g]%p.length];S.used[g]++;return i}
+function plLine(g){var i=S.used[g]%PL[g].length;S.used[g]++;return i}
+function makeRound(a,b,pl){if(Math.random()<.5){var t=a;a=b;b=t}return{a:a,b:b,sa:pl?plLine(a):line(a),sb:pl?plLine(b):line(b),playoff:pl}}
+function newState(){
+ var perm=shuffle(G.map(function(_,i){return i})),ring=[];
+ for(var k=0;k<N;k++)ring.push([perm[k],perm[(k+1)%N]]);
+ S={pool:G.map(function(g){return shuffle(g.lines.map(function(_,i){return i}))}),used:G.map(function(){return 0}),rounds:[],i:0,scores:G.map(function(){return 0}),h2h:G.map(function(){return G.map(function(){return 0})}),contenders:null,tb:G.map(function(){return Math.random()})};
+ CORDER.forEach(function(ix){S.rounds.push(makeRound(ring[ix][0],ring[ix][1],false))});HIST=[];
+}
+function show(id){['start','play','result'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo(0,0)}
+var barEl=$('bar');
+function buildBar(){barEl.innerHTML='';for(var q=0;q<TOTAL;q++)barEl.appendChild(document.createElement('span'))}
+function render(){
+ lock=false;var r=S.rounds[S.i];show('play');
+ var ca=$('ca'),cb=$('cb');ca.className='card a';cb.className='card b';
+ ca.querySelector('.txt').textContent=lineText(r.a,r.sa,r.playoff);cb.querySelector('.txt').textContent=lineText(r.b,r.sb,r.playoff);
+ $('rlabel').textContent=r.playoff?'決勝戦':('ROUND '+(S.i+1)+' / '+TOTAL);
+ $('prompt').textContent=r.playoff?'同点です。最後はどっち?':PROMPTS[S.i%4];
+ $('neither').hidden=r.playoff;$('undo').disabled=HIST.length===0;
+ var sp=barEl.children;for(var k=0;k<TOTAL;k++){sp[k].className=(r.playoff||k<S.i)?'on':(k===S.i?'cur':'')}
+ try{$('prompt').focus({preventScroll:true})}catch(e){}
+}
+function choose(side){
+ if(lock)return;lock=true;var r=S.rounds[S.i];HIST.push(JSON.stringify(S));
+ if(side==='neither'){$('ca').classList.add('dim');$('cb').classList.add('dim')}
+ else{var w=side==='a'?r.a:r.b,l=side==='a'?r.b:r.a;
+  if(r.playoff){S.contenders=[w].concat(S.contenders.slice(2))}else{S.scores[w]+=1;S.h2h[w][l]+=1}
+  $(side==='a'?'ca':'cb').classList.add('picked');$(side==='a'?'cb':'ca').classList.add('dim')}
+ setTimeout(function(){S.i++;next()},reduce?80:300);
+}
+function next(){
+ if(S.i<S.rounds.length){render();return}
+ if(S.contenders===null){var mx=Math.max.apply(null,S.scores),tied=[];S.scores.forEach(function(v,i){if(v===mx)tied.push(i)});if(mx===0)tied=[tied[Math.floor(Math.random()*tied.length)]];S.contenders=shuffle(tied)}
+ if(S.contenders.length>1){S.rounds.push(makeRound(S.contenders[0],S.contenders[1],true));render()}else finish();
+}
+function undo(){if(lock||!HIST.length)return;S=JSON.parse(HIST.pop());render()}
+function finish(){
+ var main=S.contenders[0],others=G.map(function(_,i){return i}).filter(function(x){return x!==main});
+ others.sort(function(x,y){return(S.scores[y]-S.scores[x])||(S.h2h[y][x]-S.h2h[x][y])||(S.tb[x]-S.tb[y])});
+ var sub=S.scores[others[0]]>0?others[0]:-1;
+ renderResult({main:main,sub:sub,scores:S.scores.slice(),tb:S.tb.slice()});
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+/* ---- 出品個体の分類 ---- */
+var RULES=[
+[0,/バナナ|コーラル|エンチ|サンセット|RS|マンダリン|レモンバック|ウルトラメル|オレンジクラッシュ|オレンジドリーム|OD|アルビノ|トロージャン|レッドヘッド/],
+[1,/パステル|バター|レッサー|ゴースト|ハイポ|(?<![A-Za-z])OG(?![A-Za-z])|ファイア|ディスコ|エクストリームジーン|フレイム|バニラ|DG|スペシャル/],
+[2,/ノーマル|イエローベリー|YB|アスファルト|グラベル|トーゴ|ゴブリン/],
+[3,/シナモン|ブラックパステル|BP|マホガニー|チョコレート|ファントム|GHI|BH|ブラックヘッド|モハベ|HRA|RG|ランページ|ブラックレース|ウーキー|ストレンジャー|ローリー|シンダー/],
+[4,/アザン|VPI|TSK|ミスティック|ラベンダー|RECO/],
+[5,/パイド|パイボール|スーパーファイア|ブルーアイ|アイボリー|ホワイトダイヤモンド/],
+[6,/ストライプ|クラウン|GS|シャンパン|クリプトン|パズル/],
+[7,/レオパード|サイプレス|スポットノーズ|SN|ウォマ|ブレード|ハリケーン|レース|キャリコ|HGW|ボンゴ|ハーレクイン|シャター/],
+[8,/スパイダー|アシッド|コンフュージョン|バンブー/],
+[9,/バンブルビー|ブラスト|ピューター|パープルパッション|ドリームシクル|キラービー|パワーボール|スターリング|ミモザ|キングピン|(?<![ルー])ビー/]];
+function visible(t){
+ var s=t;
+ s=s.replace(/\(別名[^)]*\)/g,' ').replace(/\s+or\s+.*$/i,' ').replace(/レッドストライプ/g,'RS').replace(/レオ(?!パ)/g,'レオパード').replace(/バットマン/g,'スポットノーズレオパードクラウン').replace(/ラベンダーアルビノ/g,'ラベンダー').replace(/ブラックパステル/g,'BP').replace(/スーパーファイア/g,'スーパー白').replace(/ブラックピューター/g,'ピューター').replace(/クリスタル/g,'モハベスペシャル').replace(/(^|[^A-Za-z])SP(?=\s*[ァ-ヶー])/g,'$1スーパー').replace(/(^|[^A-Za-z])SP(?![A-Za-z])/g,'$1スーパーパステル').replace(/(?<![A-Za-z])RA(?![A-Za-z])/g,'レッドアザン').replace(/バニラクリーム/g,'バニラ ファイア').replace(/エクストリームジーン/g,'エクストリームジーン').replace(/グレイル(?=\s*[(（]ラベンダー)/g,' ').replace(/グレイル/g,'ラベンダークラウン').replace(/ライトニング(?=\s*[(（])/g,' ').replace(/ライトニング/g,'アザンパイボール').replace(/(^|[^A-Za-z])MJ\s*(?=アザン)/g,'$1').replace(/(^|[^A-Za-z])MJ(?![A-Za-z])/g,'$1アザン');
+ s=s.replace(/(?:\d+%\s*)?(?:poss\s*)?(?:d|t)het(?:\s*[^\s,、]+){1,2}/gi,function(m){return /^(?:\d+%\s*)?(?:poss\s*)?thet/i.test(m)?' ':' '});
+ s=s.replace(/(?:\d+%\s*)?poss\s*(?:het\s*)?[^\s,、]+/gi,' ');
+ s=s.replace(/(^|\s)(?:\d+%\s*)?PH\s*[^\s,、]+/gi,' ');
+ s=s.replace(/ヘテロ[^\s,、]+/g,' ').replace(/(^|\s)(?:DH|TH)(?:\s.*)?$/,' ');
+ s=s.replace(/(?:\d+%\s*)?het\s*[^\s,、]+/gi,' ');
+ return s;
+}
+function classify(t){
+ var s=visible(t).replace('スーパー白','パイド'),c=new Array(N).fill(0);
+ RULES.forEach(function(r){var m=s.match(new RegExp(r[1].source,'g'));if(m)c[r[0]]=m.length});
+ var vt=visible(t),extra=(vt.match(/スーパー/g)||[]).length+(vt.match(/SOD/g)||[]).length+(vt.match(/アイボリー/g)||[]).length+(vt.match(/レッドアザン/g)||[]).length;
+ if(c.reduce(function(a,b){return a+b},0)+extra>=4&&!c[9])c[9]=1;
+ if(!c.some(function(x){return x})&&/ディンカー|Dinker/i.test(t))c[2]=1;
+ if(!c.some(function(x){return x})&&/het|ヘテロ|(^|\s)(?:DH|TH)(\s|$)|\d%\s*Ph/i.test(t)&&!s.replace(/[\s\d%、,.．①②()（）]/g,'')){c[2]=1}
+ return c;
+}
+var ROWS=[];
+function loadRows(){
+ window.RP_ROWS.trim().split('\n').forEach(function(l){
+  var p=l.split('|');var sl=window.RP_SELLERS[+p[0]];
+  ROWS.push({s:sl,t:p[1],sex:p[2]||'',pr:p[3]===''||p[3]==null?null:+p[3],u:p[4]==='1',c:classify(p[1]),w:warnsFor(p[1])});
+ });
+}
+function score(row,g){
+ var tot=row.c.reduce(function(a,b){return a+b},0);
+ if(!row.c[g])return -1;
+ return row.c[g]*10+row.c[g]/tot*10;
+}
+var WARN=[
+[/スパイダー|バンブルビー|キラービー|ビー/,'スパイダーを含みます。ふらつき（ウォブル）が出ることがあり、軽い個体から重い個体まであります。'],
+[/スポットノーズ|SN/,'スポットノーズを含みます。2つ揃うスーパー型で、重い神経症状の報告があります。'],
+[/シャンパン|ミモザ/,'シャンパンを含みます。ふらつきの報告があります。スーパー型や、スパイダーなどとの掛け合わせは致死とされます。'],
+[/ウォマ/,'ウォマを含みます。ふらつきの報告があります。']];
+function warnsFor(t){var v=visible(t);return WARN.filter(function(w){return w[0].test(v)}).map(function(w){return w[1]})}
+function priceTxt(r){return r.pr==null?'価格の記載なし':'¥'+(r.pr*1000).toLocaleString('ja-JP')}
+function itemHtml(r,g){
+ var chips=r.c.map(function(n,i){return n?'<span class="chip'+(i===g?' m':'')+'">'+esc(G[i].name)+'</span>':''}).join('');
+ return '<article class="ic"><p class="nm">'+esc(r.t)+'</p><div class="row"><span>'+esc(r.sex||'性別の記載なし')+'</span><span>'+esc(r.s.n)+'（ブース '+esc(r.s.b)+'）</span></div>'+(r.u?'<p class="unc">通常の販売リストの個体です。イベントに持ってくるかは未確認です。</p>':'')+'<div class="gs">'+chips+'</div>'+(r.w.length?'<div class="warn"><b>健康面の注意あり</b>'+r.w.map(esc).join('<br>')+'</div>':'')+'</article>';
+}
+var VIEW={sex:'',sort:'fit',n:{}};
+function listFor(g){
+ var a=ROWS.filter(function(r){return r.c[g]&&(!VIEW.sex||r.sex===VIEW.sex)});
+ a.sort(function(x,y){return score(y,g)-score(x,g)||x.rk-y.rk});
+ return a;
+}
+var CUR=null;
+function listHtml(g,key,per){
+ var a=listFor(g),shown=VIEW.n[key]||per,h='';
+ if(!a.length)return '<p class="empty">この条件に合う個体は、リストにありませんでした。</p>';
+ h+='<p class="cap">'+a.length+'頭が見つかりました</p><div class="ilist">'+a.slice(0,shown).map(function(r){return itemHtml(r,g)}).join('')+'</div>';
+ if(a.length>shown)h+='<button class="btn sub more" type="button" data-more="'+key+'">もっと見る（残り '+(a.length-shown)+'頭）</button>';
+ return h;
+}
+function renderLists(){
+ if(!CUR)return;
+ $('l-main').innerHTML=listHtml(CUR.main,'main',12);
+ if(CUR.sub>=0)$('l-sub').innerHTML=listHtml(CUR.sub,'sub',8);
+ [].forEach.call(document.querySelectorAll('.fb'),function(b){
+  var k=b.getAttribute('data-k'),v=b.getAttribute('data-v');b.setAttribute('aria-pressed',String(VIEW[k]===v));
+ });
+}
+function renderResult(d){
+ CUR=d;VIEW={sex:'',sort:'fit',n:{}};ROWS.forEach(function(r){r.rk=Math.random()});
+ var m=G[d.main],sb=d.sub>=0?G[d.sub]:null;
+ var order=G.map(function(_,i){return i}).sort(function(x,y){return(d.scores[y]-d.scores[x])||(d.tb[x]-d.tb[y])});
+ var top=Math.max.apply(null,[2].concat(d.scores));
+ var h='<p class="eyebrow">あなたのモルフの好み</p><h2>'+esc(m.title)+'</h2><p class="tagline">'+esc(m.tagline)+(sb?'。サブは「'+esc(sb.name)+'」':'')+'</p>';
+ h+='<h3>10の見た目</h3><div class="panel"><ul class="bars">'+order.map(function(i){return '<li><span class="bn'+(i===d.main?' m':'')+'">'+esc(G[i].name)+'</span><span class="bt"><i style="width:'+Math.round(Math.max(d.scores[i],0)/top*100)+'%"></i></span></li>'}).join('')+'</ul><p class="cap">長いほど、よく選んだ見た目です</p></div>';
+ h+='<h3>あなたの傾向</h3><p>'+esc(m.desc)+'</p>';
+ if(sb)h+='<p style="margin-top:10px">サブの「'+esc(sb.name)+'」'+(d.scores[d.sub]>=2?'も強めです。':'も少し気になっているようです。')+'</p>';
+ h+='<h3>ランページで探す</h3><p>「'+esc(m.name)+'」に近い出品個体です。</p><p class="cap">出品者50店ほどのうち、リストを取得できた24店の個体だけが入っています。そのほかの出店者と、完売の個体は含みません。</p>';
+ h+='<div class="filters" role="group" aria-label="性別"><button class="fb" type="button" data-k="sex" data-v="" aria-pressed="true">性別: すべて</button><button class="fb" type="button" data-k="sex" data-v="♂" aria-pressed="false">♂</button><button class="fb" type="button" data-k="sex" data-v="♀" aria-pressed="false">♀</button></div>';
+ h+='';
+ h+='<div id="l-main"></div>';
+ if(sb)h+='<h3>サブの「'+esc(sb.name)+'」</h3><details class="yr"><summary>この見た目の出品個体を見る</summary><div id="l-sub"></div></details>';
+ h+='<div class="warnbox"><b>ご注意</b><ul><li>リストを取得できた24店の個体だけです。ほかの出店者と完売の個体は含みません。</li><li>出品者のX投稿（12/12時点）をもとにした非公式のまとめです。性別や完売の状況は変わっている場合があります。</li><li>見た目の分類と健康面の注意は、名前から自動でつけたおおよその目安です。購入の前に、必ず出品者に確認してください。</li></ul><details><summary>分類の考え方を見る</summary><ul><li>het・poss・PH（見た目に出ない遺伝子）は無視します。これだけが書かれた個体は「自然な濃い色」（ノーマル）です。</li><li>「掛け合わせ」は、名前のある組み合わせ（バンブルビー、ビー系、ブラスト、ピューター、スターリング、ミモザ、キングピンなど）と、見た目に出る遺伝子が4つ以上の個体です。スーパー型・SOD・アイボリー（スーパーYB）は2つ分に数えます。</li><li>「A or B」は最初の候補だけで判定します。</li><li>略語: RS=レッドストライプ、DG=デザートゴースト、OG=オレンジゴースト、SN=スポットノーズ、GS=ジェネティックストライプ、SP=スーパー（パステル）、RA=レッドアザンティック（HRAのスーパー体で、2つ分に数えます）、MJ=MJアザン、FM=フィーメールメイカー（判定に使わない）。</li><li>あたたかい黄・オレンジ: RS、ウルトラメル、オレンジクラッシュ、マンダリン、トロージャン、レモンバック・レッドヘッド（推測）</li><li>淡くやわらかい色: DG、OG、スペシャル、フレイム、ディスコ（ファイアに似ていて、少し控えめな明るさ）、エクストリームジーン、バニラクリーム（バニラ＋ファイア）</li><li>自然な濃い色: グラベル、ゴブリン、トーゴFH（推測）</li><li>黒・暗色: HRA、RG、ランページ、ウーキー、ストレンジャー、シンダー、ブラックレース、ローリー（推測）</li><li>灰・紫の寒色: RA、RECO、MJアザン、ライトニング（MJアザン×パイボール）</li><li>白: ホワイトダイヤモンド</li><li>すっきりした線: GS、シャンパン、トライストライプ、クリプトン・パズル（推測）</li><li>目玉模様の変化: SN、ブレード、ハリケーン、レース、キャリコ、ボンゴ、HGW、ハーレクイン、シャター</li><li>にぎやかな柄: バンブー</li><li>組み合わせとして分けて数えるもの: クリスタル（モハベ×スペシャル）、グレイル（ラベンダーアルビノ×クラウン）</li><li>判定に使っていないもの: ディンカー、FM、サー、スプリット、KGBなど意味を確認できていない名前。</li></ul></details></div>';
+ h+='<div class="actions"><button class="btn" type="button" data-act="again">もう一度あそぶ</button></div>';
+ $('result').innerHTML=h;show('result');renderLists();
+}
+$('result').addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.getAttribute('data-act')==='again'){show('start');return}
+ var mk=b.getAttribute('data-more');
+ if(mk){VIEW.n[mk]=(VIEW.n[mk]||(mk==='main'?12:8))+20;renderLists();return}
+ var k=b.getAttribute('data-k');
+ if(k){VIEW[k]=b.getAttribute('data-v');VIEW.n={};renderLists()}
+});
+$('axlist').innerHTML=G.map(function(g){return '<li>'+esc(g.name)+'</li>'}).join('');
+loadRows();
+$('go').addEventListener('click',function(){buildBar();newState();render()});
+$('ca').addEventListener('click',function(){choose('a')});
+$('cb').addEventListener('click',function(){choose('b')});
+$('neither').addEventListener('click',function(){choose('neither')});
+$('undo').addEventListener('click',undo);
+window.__rp={ROWS:ROWS,G:G};
+})();
+</script>
